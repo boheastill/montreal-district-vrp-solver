@@ -1,0 +1,18 @@
+{
+    "baseline": {
+        "days": 2,
+        "delivered": 30,
+        "switches": 6,
+        "mileage": 218,
+        "mandatory": 8
+    },
+    "optimized": {
+        "days": 2,
+        "delivered": 30,
+        "switches": 4,
+        "mileage": 175,
+        "mandatory": 8
+    },
+    "total_shops": 30,
+    "total_mandatory": 8
+}

@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_77efd45720c0cae01c254195a83fec10 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-ant-path@1.1.2/dist/leaflet-ant-path.min.js"></script>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_77efd45720c0cae01c254195a83fec10" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_77efd45720c0cae01c254195a83fec10 = L.map(
+                "map_77efd45720c0cae01c254195a83fec10",
+                {
+                    center: [45.52, -73.60830769230769],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_c0501eb50ba3afab7bcf222f42ef089c = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c0501eb50ba3afab7bcf222f42ef089c.addTo(map_77efd45720c0cae01c254195a83fec10);
+        
+    
+            var tile_layer_afb7b849c30f60922ea258ceda24cd6d = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_afb7b849c30f60922ea258ceda24cd6d.addTo(map_77efd45720c0cae01c254195a83fec10);
+        
+    
+            var tile_layer_684234a8bd2c9c624835b87530b1a18f = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_684234a8bd2c9c624835b87530b1a18f.addTo(map_77efd45720c0cae01c254195a83fec10);
+        
+    
+            var feature_group_d23170b862299ba3946e57406d39451b = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_4d6e67798195f446e58988f8fce145e2 = L.circle(
+                [45.52, -73.66923076923077],
+                {"bubblingMouseEvents": true, "color": "#ff4757", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "#ff4757", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6500, "stroke": true, "weight": 1}
+            ).addTo(feature_group_d23170b862299ba3946e57406d39451b);
+        
+    
+            circle_4d6e67798195f446e58988f8fce145e2.bindTooltip(
+                `<div>
+                     West (Côte-des-Neiges) Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_337d3010ecd232a0e36127011c3aef90 = L.circle(
+                [45.52, -73.60830769230769],
+                {"bubblingMouseEvents": true, "color": "#2ed573", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "#2ed573", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6500, "stroke": true, "weight": 1}
+            ).addTo(feature_group_d23170b862299ba3946e57406d39451b);
+        
+    
+            circle_337d3010ecd232a0e36127011c3aef90.bindTooltip(
+                `<div>
+                     Central (Plateau/Mile End) Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_b5cc236bed70678e2797e35b9dd6afcf = L.circle(
+                [45.52, -73.54738461538462],
+                {"bubblingMouseEvents": true, "color": "#1e90ff", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "#1e90ff", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6000, "stroke": true, "weight": 1}
+            ).addTo(feature_group_d23170b862299ba3946e57406d39451b);
+        
+    
+            circle_b5cc236bed70678e2797e35b9dd6afcf.bindTooltip(
+                `<div>
+                     East (Hochelaga) Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_d23170b862299ba3946e57406d39451b.addTo(map_77efd45720c0cae01c254195a83fec10);
+        
+    
+            var feature_group_f64deb88a04acd4e57c9a880b9ebe99e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_3b9d1fb419dbb5ae4fba78ef5fc530bc = L.marker(
+                [45.51165848152938, -73.66166543059259],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_462cac40b31ddd2d8c097ec396feeb6e = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #ff4757; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_eebbece4321aa425ce86725578f6270d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_682629006e87b26d18f370b6dc68c5dd = $(`<div id="html_682629006e87b26d18f370b6dc68c5dd" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #1</h4>             <b>Neighborhood:</b> West (Côte-des-Neiges)<br>             <b>Service Time:</b> 20 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.51166, -73.66167         </div>         </div>`)[0];
+                popup_eebbece4321aa425ce86725578f6270d.setContent(html_682629006e87b26d18f370b6dc68c5dd);
+            
+        
+
+        marker_3b9d1fb419dbb5ae4fba78ef5fc530bc.bindPopup(popup_eebbece4321aa425ce86725578f6270d)
+        ;
+
+        
+    
+    
+            marker_3b9d1fb419dbb5ae4fba78ef5fc530bc.bindTooltip(
+                `<div>
+                     Shop #1 (West (Côte-des-Neiges))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3b9d1fb419dbb5ae4fba78ef5fc530bc.setIcon(div_icon_462cac40b31ddd2d8c097ec396feeb6e);
+            
+    
+            var marker_f3ac61fd0b1b081d6308e8762166f823 = L.marker(
+                [45.51161686443574, -73.67133664089476],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_9e4ec7f84eb7066d75d37bd5eb894aea = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #ff4757; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_55622462caaf989cf22338bb62e0132b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3f3b9e5e7385ee87c53f2b987bce3b90 = $(`<div id="html_3f3b9e5e7385ee87c53f2b987bce3b90" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #2</h4>             <b>Neighborhood:</b> West (Côte-des-Neiges)<br>             <b>Service Time:</b> 20 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.51162, -73.67134         </div>         </div>`)[0];
+                popup_55622462caaf989cf22338bb62e0132b.setContent(html_3f3b9e5e7385ee87c53f2b987bce3b90);
+            
+        
+
+        marker_f3ac61fd0b1b081d6308e8762166f823.bindPopup(popup_55622462caaf989cf22338bb62e0132b)
+        ;
+
+        
+    
+    
+            marker_f3ac61fd0b1b081d6308e8762166f823.bindTooltip(
+                `<div>
+                     Shop #2 (West (Côte-des-Neiges))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f3ac61fd0b1b081d6308e8762166f823.setIcon(div_icon_9e4ec7f84eb7066d75d37bd5eb894aea);
+            
+    
+            var marker_3df090c76ac64ca72750ff6bedc225bc = L.marker(
+                [45.52435532088819, -73.65936597457355],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_1a1be194d99a5854657c861b4720e76b = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #ff4757; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_c1a8bc28e18243017ca5f9a1d5dadc8b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e34322c705d27d5f35199a0dfede1a0e = $(`<div id="html_e34322c705d27d5f35199a0dfede1a0e" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #3</h4>             <b>Neighborhood:</b> West (Côte-des-Neiges)<br>             <b>Service Time:</b> 10 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.52436, -73.65937         </div>         </div>`)[0];
+                popup_c1a8bc28e18243017ca5f9a1d5dadc8b.setContent(html_e34322c705d27d5f35199a0dfede1a0e);
+            
+        
+
+        marker_3df090c76ac64ca72750ff6bedc225bc.bindPopup(popup_c1a8bc28e18243017ca5f9a1d5dadc8b)
+        ;
+
+        
+    
+    
+            marker_3df090c76ac64ca72750ff6bedc225bc.bindTooltip(
+                `<div>
+                     Shop #3 (West (Côte-des-Neiges))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3df090c76ac64ca72750ff6bedc225bc.setIcon(div_icon_1a1be194d99a5854657c861b4720e76b);
+            
+    
+            var marker_b4e9317f2552c2a003c0492cde2c2731 = L.marker(
+                [45.48556095559616, -73.64603385295625],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_65551675a0e732a794f44bd7de7a3d10 = L.divIcon({
+  "html": "\u003cdiv style=\"width:26px; height:26px; margin-left:-13px; margin-top:-13px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" style=\"fill: #ff9f43; opacity: 0.95; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.35));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [26, 26],
+  "iconAnchor": [13, 13],
+  "className": "empty",
+});
+        
+    
+        var popup_c777af3768a319a4ca73bd1a4f788379 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0642acf1bdd2b339403653bf462da52e = $(`<div id="html_0642acf1bdd2b339403653bf462da52e" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #4</h4>             <b>Neighborhood:</b> West (Côte-des-Neiges)<br>             <b>Service Time:</b> 20 mins<br>             <b>Priority Status:</b> <span style='color:#ffa502; font-weight:bold;'>★ VIP Mandatory (First)</span><br>             <b>GPS Coords:</b> 45.48556, -73.64603         </div>         </div>`)[0];
+                popup_c777af3768a319a4ca73bd1a4f788379.setContent(html_0642acf1bdd2b339403653bf462da52e);
+            
+        
+
+        marker_b4e9317f2552c2a003c0492cde2c2731.bindPopup(popup_c777af3768a319a4ca73bd1a4f788379)
+        ;
+
+        
+    
+    
+            marker_b4e9317f2552c2a003c0492cde2c2731.bindTooltip(
+                `<div>
+                     Shop #4 (West (Côte-des-Neiges)) [★ VIP]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b4e9317f2552c2a003c0492cde2c2731.setIcon(div_icon_65551675a0e732a794f44bd7de7a3d10);
+            
+    
+            var marker_9e0dfecbfd4563151e6bc89ff58d622d = L.marker(
+                [45.488951479014766, -73.67279710524579],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_caac33d0ff0e5b6e618e3d2f4e5512cb = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #ff4757; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_d8736439ba87d8cbec07030524400302 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d68cfddbd3a307b56a70756723e0ec14 = $(`<div id="html_d68cfddbd3a307b56a70756723e0ec14" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #5</h4>             <b>Neighborhood:</b> West (Côte-des-Neiges)<br>             <b>Service Time:</b> 10 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.48895, -73.67280         </div>         </div>`)[0];
+                popup_d8736439ba87d8cbec07030524400302.setContent(html_d68cfddbd3a307b56a70756723e0ec14);
+            
+        
+
+        marker_9e0dfecbfd4563151e6bc89ff58d622d.bindPopup(popup_d8736439ba87d8cbec07030524400302)
+        ;
+
+        
+    
+    
+            marker_9e0dfecbfd4563151e6bc89ff58d622d.bindTooltip(
+                `<div>
+                     Shop #5 (West (Côte-des-Neiges))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9e0dfecbfd4563151e6bc89ff58d622d.setIcon(div_icon_caac33d0ff0e5b6e618e3d2f4e5512cb);
+            
+    
+            var marker_8cbea98a75b7db2cd5f7b60ff7232919 = L.marker(
+                [45.50987882447367, -73.67279685519046],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_ce42d4e2e5e6952ca6a91d8f8a84a0a5 = L.divIcon({
+  "html": "\u003cdiv style=\"width:26px; height:26px; margin-left:-13px; margin-top:-13px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" style=\"fill: #ff9f43; opacity: 0.95; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.35));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [26, 26],
+  "iconAnchor": [13, 13],
+  "className": "empty",
+});
+        
+    
+        var popup_9a60774b28242bbc724fd0dc0a48f962 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4cfa5dba2ab168255cd7f5565ff2aa0b = $(`<div id="html_4cfa5dba2ab168255cd7f5565ff2aa0b" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #6</h4>             <b>Neighborhood:</b> West (Côte-des-Neiges)<br>             <b>Service Time:</b> 10 mins<br>             <b>Priority Status:</b> <span style='color:#ffa502; font-weight:bold;'>★ VIP Mandatory (First)</span><br>             <b>GPS Coords:</b> 45.50988, -73.67280         </div>         </div>`)[0];
+                popup_9a60774b28242bbc724fd0dc0a48f962.setContent(html_4cfa5dba2ab168255cd7f5565ff2aa0b);
+            
+        
+
+        marker_8cbea98a75b7db2cd5f7b60ff7232919.bindPopup(popup_9a60774b28242bbc724fd0dc0a48f962)
+        ;
+
+        
+    
+    
+            marker_8cbea98a75b7db2cd5f7b60ff7232919.bindTooltip(
+                `<div>
+                     Shop #6 (West (Côte-des-Neiges)) [★ VIP]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8cbea98a75b7db2cd5f7b60ff7232919.setIcon(div_icon_ce42d4e2e5e6952ca6a91d8f8a84a0a5);
+            
+    
+            var marker_86c56e60c70b0839f614057ddc892743 = L.marker(
+                [45.50176903983398, -73.64517814327151],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_ab10faaaea7c046c85aeb19b61195979 = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #ff4757; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_c8db5920e0b22f3b2a02edd0ea8a7b36 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_364cbe98934d83084ebfdb6122296651 = $(`<div id="html_364cbe98934d83084ebfdb6122296651" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #7</h4>             <b>Neighborhood:</b> West (Côte-des-Neiges)<br>             <b>Service Time:</b> 15 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.50177, -73.64518         </div>         </div>`)[0];
+                popup_c8db5920e0b22f3b2a02edd0ea8a7b36.setContent(html_364cbe98934d83084ebfdb6122296651);
+            
+        
+
+        marker_86c56e60c70b0839f614057ddc892743.bindPopup(popup_c8db5920e0b22f3b2a02edd0ea8a7b36)
+        ;
+
+        
+    
+    
+            marker_86c56e60c70b0839f614057ddc892743.bindTooltip(
+                `<div>
+                     Shop #7 (West (Côte-des-Neiges))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_86c56e60c70b0839f614057ddc892743.setIcon(div_icon_ab10faaaea7c046c85aeb19b61195979);
+            
+    
+            var marker_5acd5e01a7a3d53b9dbc5ad565facc34 = L.marker(
+                [45.52565645198672, -73.65754214797136],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_9bcea4bcb7dcbffcddaa80b8058ad928 = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #ff4757; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_91e1f18fe853daa5420610316f010f00 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_324a546fa25d16a70dce692bf6b25fc7 = $(`<div id="html_324a546fa25d16a70dce692bf6b25fc7" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #8</h4>             <b>Neighborhood:</b> West (Côte-des-Neiges)<br>             <b>Service Time:</b> 15 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.52566, -73.65754         </div>         </div>`)[0];
+                popup_91e1f18fe853daa5420610316f010f00.setContent(html_324a546fa25d16a70dce692bf6b25fc7);
+            
+        
+
+        marker_5acd5e01a7a3d53b9dbc5ad565facc34.bindPopup(popup_91e1f18fe853daa5420610316f010f00)
+        ;
+
+        
+    
+    
+            marker_5acd5e01a7a3d53b9dbc5ad565facc34.bindTooltip(
+                `<div>
+                     Shop #8 (West (Côte-des-Neiges))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5acd5e01a7a3d53b9dbc5ad565facc34.setIcon(div_icon_9bcea4bcb7dcbffcddaa80b8058ad928);
+            
+    
+            var marker_34695c3742fcb7d384032a84a3a5d0ac = L.marker(
+                [45.50365556664062, -73.6763812252627],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_58c66754d435d43813149a586e873a3e = L.divIcon({
+  "html": "\u003cdiv style=\"width:26px; height:26px; margin-left:-13px; margin-top:-13px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" style=\"fill: #ff9f43; opacity: 0.95; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.35));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [26, 26],
+  "iconAnchor": [13, 13],
+  "className": "empty",
+});
+        
+    
+        var popup_b323430eb713c372c6f5055fc8ad1abf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8fe3ff1e89dd72102106d529a591dccf = $(`<div id="html_8fe3ff1e89dd72102106d529a591dccf" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #9</h4>             <b>Neighborhood:</b> West (Côte-des-Neiges)<br>             <b>Service Time:</b> 20 mins<br>             <b>Priority Status:</b> <span style='color:#ffa502; font-weight:bold;'>★ VIP Mandatory (First)</span><br>             <b>GPS Coords:</b> 45.50366, -73.67638         </div>         </div>`)[0];
+                popup_b323430eb713c372c6f5055fc8ad1abf.setContent(html_8fe3ff1e89dd72102106d529a591dccf);
+            
+        
+
+        marker_34695c3742fcb7d384032a84a3a5d0ac.bindPopup(popup_b323430eb713c372c6f5055fc8ad1abf)
+        ;
+
+        
+    
+    
+            marker_34695c3742fcb7d384032a84a3a5d0ac.bindTooltip(
+                `<div>
+                     Shop #9 (West (Côte-des-Neiges)) [★ VIP]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_34695c3742fcb7d384032a84a3a5d0ac.setIcon(div_icon_58c66754d435d43813149a586e873a3e);
+            
+    
+            var marker_e3b728be243467ffabbc317a8bb39fc7 = L.marker(
+                [45.494578533375964, -73.66096716241307],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_bf79278199d195b85aaadee93ee250fb = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #ff4757; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_69b6cd2716a83ce191d8b4a5d18345ef = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2c26374f30981924874121b0fcf3759b = $(`<div id="html_2c26374f30981924874121b0fcf3759b" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #10</h4>             <b>Neighborhood:</b> West (Côte-des-Neiges)<br>             <b>Service Time:</b> 10 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.49458, -73.66097         </div>         </div>`)[0];
+                popup_69b6cd2716a83ce191d8b4a5d18345ef.setContent(html_2c26374f30981924874121b0fcf3759b);
+            
+        
+
+        marker_e3b728be243467ffabbc317a8bb39fc7.bindPopup(popup_69b6cd2716a83ce191d8b4a5d18345ef)
+        ;
+
+        
+    
+    
+            marker_e3b728be243467ffabbc317a8bb39fc7.bindTooltip(
+                `<div>
+                     Shop #10 (West (Côte-des-Neiges))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e3b728be243467ffabbc317a8bb39fc7.setIcon(div_icon_bf79278199d195b85aaadee93ee250fb);
+            
+    
+            var marker_caa15291a9acd9742f047b8fd7dec442 = L.marker(
+                [45.53342547175286, -73.61391521895277],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_f264605112f8fcf69ddab27222307d78 = L.divIcon({
+  "html": "\u003cdiv style=\"width:26px; height:26px; margin-left:-13px; margin-top:-13px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" style=\"fill: #ff9f43; opacity: 0.95; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.35));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [26, 26],
+  "iconAnchor": [13, 13],
+  "className": "empty",
+});
+        
+    
+        var popup_5897778dc106aa0bd5455b0cba0822b7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ddac65425e046c56740640a1870b06e9 = $(`<div id="html_ddac65425e046c56740640a1870b06e9" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #11</h4>             <b>Neighborhood:</b> Central (Plateau/Mile End)<br>             <b>Service Time:</b> 10 mins<br>             <b>Priority Status:</b> <span style='color:#ffa502; font-weight:bold;'>★ VIP Mandatory (First)</span><br>             <b>GPS Coords:</b> 45.53343, -73.61392         </div>         </div>`)[0];
+                popup_5897778dc106aa0bd5455b0cba0822b7.setContent(html_ddac65425e046c56740640a1870b06e9);
+            
+        
+
+        marker_caa15291a9acd9742f047b8fd7dec442.bindPopup(popup_5897778dc106aa0bd5455b0cba0822b7)
+        ;
+
+        
+    
+    
+            marker_caa15291a9acd9742f047b8fd7dec442.bindTooltip(
+                `<div>
+                     Shop #11 (Central (Plateau/Mile End)) [★ VIP]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_caa15291a9acd9742f047b8fd7dec442.setIcon(div_icon_f264605112f8fcf69ddab27222307d78);
+            
+    
+            var marker_86cebc6580762b5fc7f81f87ce1395e3 = L.marker(
+                [45.486941501692286, -73.60258755403842],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_ac66b895a100fce458346ae945ef7c2a = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #2ed573; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_a0b369be8fa064e419aae4e84d858f8c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_90f8824705185a6570da085b9dfd6760 = $(`<div id="html_90f8824705185a6570da085b9dfd6760" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #12</h4>             <b>Neighborhood:</b> Central (Plateau/Mile End)<br>             <b>Service Time:</b> 10 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.48694, -73.60259         </div>         </div>`)[0];
+                popup_a0b369be8fa064e419aae4e84d858f8c.setContent(html_90f8824705185a6570da085b9dfd6760);
+            
+        
+
+        marker_86cebc6580762b5fc7f81f87ce1395e3.bindPopup(popup_a0b369be8fa064e419aae4e84d858f8c)
+        ;
+
+        
+    
+    
+            marker_86cebc6580762b5fc7f81f87ce1395e3.bindTooltip(
+                `<div>
+                     Shop #12 (Central (Plateau/Mile End))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_86cebc6580762b5fc7f81f87ce1395e3.setIcon(div_icon_ac66b895a100fce458346ae945ef7c2a);
+            
+    
+            var marker_21ba08bc4c5de15525259ecfe70f5f68 = L.marker(
+                [45.530160356294, -73.62648040995683],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_6152979ba7f42519543bd15b720168f8 = L.divIcon({
+  "html": "\u003cdiv style=\"width:26px; height:26px; margin-left:-13px; margin-top:-13px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" style=\"fill: #ff9f43; opacity: 0.95; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.35));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [26, 26],
+  "iconAnchor": [13, 13],
+  "className": "empty",
+});
+        
+    
+        var popup_a81d5bb8c97c6b81dcf8884efa3cd660 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_95f750f4df5f341dfe62753020a60e0f = $(`<div id="html_95f750f4df5f341dfe62753020a60e0f" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #13</h4>             <b>Neighborhood:</b> Central (Plateau/Mile End)<br>             <b>Service Time:</b> 20 mins<br>             <b>Priority Status:</b> <span style='color:#ffa502; font-weight:bold;'>★ VIP Mandatory (First)</span><br>             <b>GPS Coords:</b> 45.53016, -73.62648         </div>         </div>`)[0];
+                popup_a81d5bb8c97c6b81dcf8884efa3cd660.setContent(html_95f750f4df5f341dfe62753020a60e0f);
+            
+        
+
+        marker_21ba08bc4c5de15525259ecfe70f5f68.bindPopup(popup_a81d5bb8c97c6b81dcf8884efa3cd660)
+        ;
+
+        
+    
+    
+            marker_21ba08bc4c5de15525259ecfe70f5f68.bindTooltip(
+                `<div>
+                     Shop #13 (Central (Plateau/Mile End)) [★ VIP]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_21ba08bc4c5de15525259ecfe70f5f68.setIcon(div_icon_6152979ba7f42519543bd15b720168f8);
+            
+    
+            var marker_3bdabaa96479496661ed397abfdf6503 = L.marker(
+                [45.52045901202547, -73.61453786742625],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_0ebbeab0e9ae6ce8b8bd9bcb1ddfd9ee = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #2ed573; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_4843471a9025f9d26decd77fffb6b031 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c7b9d5dbfdf0a5641f92df6b7cf1aa6c = $(`<div id="html_c7b9d5dbfdf0a5641f92df6b7cf1aa6c" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #14</h4>             <b>Neighborhood:</b> Central (Plateau/Mile End)<br>             <b>Service Time:</b> 10 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.52046, -73.61454         </div>         </div>`)[0];
+                popup_4843471a9025f9d26decd77fffb6b031.setContent(html_c7b9d5dbfdf0a5641f92df6b7cf1aa6c);
+            
+        
+
+        marker_3bdabaa96479496661ed397abfdf6503.bindPopup(popup_4843471a9025f9d26decd77fffb6b031)
+        ;
+
+        
+    
+    
+            marker_3bdabaa96479496661ed397abfdf6503.bindTooltip(
+                `<div>
+                     Shop #14 (Central (Plateau/Mile End))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3bdabaa96479496661ed397abfdf6503.setIcon(div_icon_0ebbeab0e9ae6ce8b8bd9bcb1ddfd9ee);
+            
+    
+            var marker_9ce8cb773dd18c0c100e38a86775d98c = L.marker(
+                [45.52851747849028, -73.61511190855789],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_50d409c719b5596b0b3bf044d7f86cab = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #2ed573; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_da66d3dc55fe4e10a2aa1bf134cb6c33 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_907323faea35dbe8becc58140e2afa91 = $(`<div id="html_907323faea35dbe8becc58140e2afa91" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #15</h4>             <b>Neighborhood:</b> Central (Plateau/Mile End)<br>             <b>Service Time:</b> 20 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.52852, -73.61511         </div>         </div>`)[0];
+                popup_da66d3dc55fe4e10a2aa1bf134cb6c33.setContent(html_907323faea35dbe8becc58140e2afa91);
+            
+        
+
+        marker_9ce8cb773dd18c0c100e38a86775d98c.bindPopup(popup_da66d3dc55fe4e10a2aa1bf134cb6c33)
+        ;
+
+        
+    
+    
+            marker_9ce8cb773dd18c0c100e38a86775d98c.bindTooltip(
+                `<div>
+                     Shop #15 (Central (Plateau/Mile End))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9ce8cb773dd18c0c100e38a86775d98c.setIcon(div_icon_50d409c719b5596b0b3bf044d7f86cab);
+            
+    
+            var marker_0b4f73fc2f2fffc9b909cd47958c4ad0 = L.marker(
+                [45.531865430771724, -73.58509231974574],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_0f82af83672e9dcfc4f1f2ecd2e25279 = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #2ed573; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_8e182575d66be7419af6aaf45e851375 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_30fd21b2078060207f9d787add8de465 = $(`<div id="html_30fd21b2078060207f9d787add8de465" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #16</h4>             <b>Neighborhood:</b> Central (Plateau/Mile End)<br>             <b>Service Time:</b> 10 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.53187, -73.58509         </div>         </div>`)[0];
+                popup_8e182575d66be7419af6aaf45e851375.setContent(html_30fd21b2078060207f9d787add8de465);
+            
+        
+
+        marker_0b4f73fc2f2fffc9b909cd47958c4ad0.bindPopup(popup_8e182575d66be7419af6aaf45e851375)
+        ;
+
+        
+    
+    
+            marker_0b4f73fc2f2fffc9b909cd47958c4ad0.bindTooltip(
+                `<div>
+                     Shop #16 (Central (Plateau/Mile End))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0b4f73fc2f2fffc9b909cd47958c4ad0.setIcon(div_icon_0f82af83672e9dcfc4f1f2ecd2e25279);
+            
+    
+            var marker_aba59bf0411db11288e4104e6b54e356 = L.marker(
+                [45.56213343401386, -73.60338815693376],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_ed314e5bb950f965a59b0efbcce71473 = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #2ed573; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_9fec30564d5d82d2c83e9bfa5978c0ec = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e04f8780069a359b0914a897306032fe = $(`<div id="html_e04f8780069a359b0914a897306032fe" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #17</h4>             <b>Neighborhood:</b> Central (Plateau/Mile End)<br>             <b>Service Time:</b> 15 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.56213, -73.60339         </div>         </div>`)[0];
+                popup_9fec30564d5d82d2c83e9bfa5978c0ec.setContent(html_e04f8780069a359b0914a897306032fe);
+            
+        
+
+        marker_aba59bf0411db11288e4104e6b54e356.bindPopup(popup_9fec30564d5d82d2c83e9bfa5978c0ec)
+        ;
+
+        
+    
+    
+            marker_aba59bf0411db11288e4104e6b54e356.bindTooltip(
+                `<div>
+                     Shop #17 (Central (Plateau/Mile End))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_aba59bf0411db11288e4104e6b54e356.setIcon(div_icon_ed314e5bb950f965a59b0efbcce71473);
+            
+    
+            var marker_5c2a7d926f73b6a78a3212180da87fb9 = L.marker(
+                [45.53927773336631, -73.62953050417637],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_47c0bb31eaf43054d72a1bfac4b833ae = L.divIcon({
+  "html": "\u003cdiv style=\"width:26px; height:26px; margin-left:-13px; margin-top:-13px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" style=\"fill: #ff9f43; opacity: 0.95; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.35));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [26, 26],
+  "iconAnchor": [13, 13],
+  "className": "empty",
+});
+        
+    
+        var popup_8250a75a3c0ec13d16b60d2b0929f563 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8d9cb274e5b203e004623a6f93afdedb = $(`<div id="html_8d9cb274e5b203e004623a6f93afdedb" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #18</h4>             <b>Neighborhood:</b> Central (Plateau/Mile End)<br>             <b>Service Time:</b> 20 mins<br>             <b>Priority Status:</b> <span style='color:#ffa502; font-weight:bold;'>★ VIP Mandatory (First)</span><br>             <b>GPS Coords:</b> 45.53928, -73.62953         </div>         </div>`)[0];
+                popup_8250a75a3c0ec13d16b60d2b0929f563.setContent(html_8d9cb274e5b203e004623a6f93afdedb);
+            
+        
+
+        marker_5c2a7d926f73b6a78a3212180da87fb9.bindPopup(popup_8250a75a3c0ec13d16b60d2b0929f563)
+        ;
+
+        
+    
+    
+            marker_5c2a7d926f73b6a78a3212180da87fb9.bindTooltip(
+                `<div>
+                     Shop #18 (Central (Plateau/Mile End)) [★ VIP]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5c2a7d926f73b6a78a3212180da87fb9.setIcon(div_icon_47c0bb31eaf43054d72a1bfac4b833ae);
+            
+    
+            var marker_22973e1701f688a1d17ba1ef8a7f19dc = L.marker(
+                [45.52173549662255, -73.64148539852854],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_aa947316e600f8aec4d1a8c7990c2aef = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #2ed573; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_1ade69f3c22b9be2081b099b149aaf56 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_905bf5fbb2bbcbd7b6f4f399b7b1c106 = $(`<div id="html_905bf5fbb2bbcbd7b6f4f399b7b1c106" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #19</h4>             <b>Neighborhood:</b> Central (Plateau/Mile End)<br>             <b>Service Time:</b> 15 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.52174, -73.64149         </div>         </div>`)[0];
+                popup_1ade69f3c22b9be2081b099b149aaf56.setContent(html_905bf5fbb2bbcbd7b6f4f399b7b1c106);
+            
+        
+
+        marker_22973e1701f688a1d17ba1ef8a7f19dc.bindPopup(popup_1ade69f3c22b9be2081b099b149aaf56)
+        ;
+
+        
+    
+    
+            marker_22973e1701f688a1d17ba1ef8a7f19dc.bindTooltip(
+                `<div>
+                     Shop #19 (Central (Plateau/Mile End))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_22973e1701f688a1d17ba1ef8a7f19dc.setIcon(div_icon_aa947316e600f8aec4d1a8c7990c2aef);
+            
+    
+            var marker_1d6da0b59ee28d8b3afbc2c42d350041 = L.marker(
+                [45.52754383790076, -73.62420703760235],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_acebb2407c1ef9cef03a7cc0f6741378 = L.divIcon({
+  "html": "\u003cdiv style=\"width:26px; height:26px; margin-left:-13px; margin-top:-13px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" style=\"fill: #ff9f43; opacity: 0.95; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.35));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [26, 26],
+  "iconAnchor": [13, 13],
+  "className": "empty",
+});
+        
+    
+        var popup_cf3fae8617c9896ccd4a969c07e20161 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_93ad6e96068fadbe5e70ef2671dc41d0 = $(`<div id="html_93ad6e96068fadbe5e70ef2671dc41d0" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #20</h4>             <b>Neighborhood:</b> Central (Plateau/Mile End)<br>             <b>Service Time:</b> 20 mins<br>             <b>Priority Status:</b> <span style='color:#ffa502; font-weight:bold;'>★ VIP Mandatory (First)</span><br>             <b>GPS Coords:</b> 45.52754, -73.62421         </div>         </div>`)[0];
+                popup_cf3fae8617c9896ccd4a969c07e20161.setContent(html_93ad6e96068fadbe5e70ef2671dc41d0);
+            
+        
+
+        marker_1d6da0b59ee28d8b3afbc2c42d350041.bindPopup(popup_cf3fae8617c9896ccd4a969c07e20161)
+        ;
+
+        
+    
+    
+            marker_1d6da0b59ee28d8b3afbc2c42d350041.bindTooltip(
+                `<div>
+                     Shop #20 (Central (Plateau/Mile End)) [★ VIP]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1d6da0b59ee28d8b3afbc2c42d350041.setIcon(div_icon_acebb2407c1ef9cef03a7cc0f6741378);
+            
+    
+            var marker_b8f434fd16b3861a2fc3fd9cacaaa9d2 = L.marker(
+                [45.502845499794105, -73.605677434316],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_d26a1c958a1d49a056417ed4e891d7d1 = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #2ed573; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_889a16815dbc70ff77c789347668f536 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_52f277fa0396d430287875619f69165d = $(`<div id="html_52f277fa0396d430287875619f69165d" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #21</h4>             <b>Neighborhood:</b> Central (Plateau/Mile End)<br>             <b>Service Time:</b> 10 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.50285, -73.60568         </div>         </div>`)[0];
+                popup_889a16815dbc70ff77c789347668f536.setContent(html_52f277fa0396d430287875619f69165d);
+            
+        
+
+        marker_b8f434fd16b3861a2fc3fd9cacaaa9d2.bindPopup(popup_889a16815dbc70ff77c789347668f536)
+        ;
+
+        
+    
+    
+            marker_b8f434fd16b3861a2fc3fd9cacaaa9d2.bindTooltip(
+                `<div>
+                     Shop #21 (Central (Plateau/Mile End))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b8f434fd16b3861a2fc3fd9cacaaa9d2.setIcon(div_icon_d26a1c958a1d49a056417ed4e891d7d1);
+            
+    
+            var marker_b53e15e4cc51e126c5cb94c3af45bb5f = L.marker(
+                [45.50113832915353, -73.6033698956942],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_978d414246f5a6180276296996533db7 = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #2ed573; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_3d67d3226ec7ec2444c945188a2dfd5e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_360c176831616dd90e13b94f6d3d4773 = $(`<div id="html_360c176831616dd90e13b94f6d3d4773" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #22</h4>             <b>Neighborhood:</b> Central (Plateau/Mile End)<br>             <b>Service Time:</b> 15 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.50114, -73.60337         </div>         </div>`)[0];
+                popup_3d67d3226ec7ec2444c945188a2dfd5e.setContent(html_360c176831616dd90e13b94f6d3d4773);
+            
+        
+
+        marker_b53e15e4cc51e126c5cb94c3af45bb5f.bindPopup(popup_3d67d3226ec7ec2444c945188a2dfd5e)
+        ;
+
+        
+    
+    
+            marker_b53e15e4cc51e126c5cb94c3af45bb5f.bindTooltip(
+                `<div>
+                     Shop #22 (Central (Plateau/Mile End))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b53e15e4cc51e126c5cb94c3af45bb5f.setIcon(div_icon_978d414246f5a6180276296996533db7);
+            
+    
+            var marker_a67abc3deff3a8211ed99f2365153fa9 = L.marker(
+                [45.472844588126385, -73.54848138492868],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_54389874f4fe7e9d0638d67a677f5d54 = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #1e90ff; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_51bfe0117db29cadb58f229db098bbef = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2cdfc18391f6ebfe421837e748545006 = $(`<div id="html_2cdfc18391f6ebfe421837e748545006" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #1e90ff; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #23</h4>             <b>Neighborhood:</b> East (Hochelaga)<br>             <b>Service Time:</b> 20 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.47284, -73.54848         </div>         </div>`)[0];
+                popup_51bfe0117db29cadb58f229db098bbef.setContent(html_2cdfc18391f6ebfe421837e748545006);
+            
+        
+
+        marker_a67abc3deff3a8211ed99f2365153fa9.bindPopup(popup_51bfe0117db29cadb58f229db098bbef)
+        ;
+
+        
+    
+    
+            marker_a67abc3deff3a8211ed99f2365153fa9.bindTooltip(
+                `<div>
+                     Shop #23 (East (Hochelaga))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a67abc3deff3a8211ed99f2365153fa9.setIcon(div_icon_54389874f4fe7e9d0638d67a677f5d54);
+            
+    
+            var marker_3838857aae12b7ebc38c049dcbc540cb = L.marker(
+                [45.53479424507876, -73.53210003740134],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_331ac7fc561e2b7677bdd8955a7c34c7 = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #1e90ff; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_0ae8239068a05102b2f7aa3cb265f2d5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2fc12c0ed6c8e7e2c8d895935431d3ad = $(`<div id="html_2fc12c0ed6c8e7e2c8d895935431d3ad" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #1e90ff; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #24</h4>             <b>Neighborhood:</b> East (Hochelaga)<br>             <b>Service Time:</b> 10 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.53479, -73.53210         </div>         </div>`)[0];
+                popup_0ae8239068a05102b2f7aa3cb265f2d5.setContent(html_2fc12c0ed6c8e7e2c8d895935431d3ad);
+            
+        
+
+        marker_3838857aae12b7ebc38c049dcbc540cb.bindPopup(popup_0ae8239068a05102b2f7aa3cb265f2d5)
+        ;
+
+        
+    
+    
+            marker_3838857aae12b7ebc38c049dcbc540cb.bindTooltip(
+                `<div>
+                     Shop #24 (East (Hochelaga))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3838857aae12b7ebc38c049dcbc540cb.setIcon(div_icon_331ac7fc561e2b7677bdd8955a7c34c7);
+            
+    
+            var marker_641250441c48644a6447154363e014e4 = L.marker(
+                [45.521566847228286, -73.54187662054159],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_8362479a72c0ee1bf1f1a09333224d9d = L.divIcon({
+  "html": "\u003cdiv style=\"width:26px; height:26px; margin-left:-13px; margin-top:-13px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" style=\"fill: #ff9f43; opacity: 0.95; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.35));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [26, 26],
+  "iconAnchor": [13, 13],
+  "className": "empty",
+});
+        
+    
+        var popup_ca16438d5a830831aaef5e09ba9ce4dd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bb27fa277e00bab42199160f3134b03a = $(`<div id="html_bb27fa277e00bab42199160f3134b03a" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #1e90ff; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #25</h4>             <b>Neighborhood:</b> East (Hochelaga)<br>             <b>Service Time:</b> 20 mins<br>             <b>Priority Status:</b> <span style='color:#ffa502; font-weight:bold;'>★ VIP Mandatory (First)</span><br>             <b>GPS Coords:</b> 45.52157, -73.54188         </div>         </div>`)[0];
+                popup_ca16438d5a830831aaef5e09ba9ce4dd.setContent(html_bb27fa277e00bab42199160f3134b03a);
+            
+        
+
+        marker_641250441c48644a6447154363e014e4.bindPopup(popup_ca16438d5a830831aaef5e09ba9ce4dd)
+        ;
+
+        
+    
+    
+            marker_641250441c48644a6447154363e014e4.bindTooltip(
+                `<div>
+                     Shop #25 (East (Hochelaga)) [★ VIP]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_641250441c48644a6447154363e014e4.setIcon(div_icon_8362479a72c0ee1bf1f1a09333224d9d);
+            
+    
+            var marker_a117e305709ae9cb8bd0c090168e44f6 = L.marker(
+                [45.51461786769162, -73.55721028549321],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_3b765dd6dddf6d1800455669bdb4b511 = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #1e90ff; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_4f0ba7236add2493266aa00e6aceb305 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c7bb6cc9cf7dc6bb8170404508840f35 = $(`<div id="html_c7bb6cc9cf7dc6bb8170404508840f35" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #1e90ff; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #26</h4>             <b>Neighborhood:</b> East (Hochelaga)<br>             <b>Service Time:</b> 15 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.51462, -73.55721         </div>         </div>`)[0];
+                popup_4f0ba7236add2493266aa00e6aceb305.setContent(html_c7bb6cc9cf7dc6bb8170404508840f35);
+            
+        
+
+        marker_a117e305709ae9cb8bd0c090168e44f6.bindPopup(popup_4f0ba7236add2493266aa00e6aceb305)
+        ;
+
+        
+    
+    
+            marker_a117e305709ae9cb8bd0c090168e44f6.bindTooltip(
+                `<div>
+                     Shop #26 (East (Hochelaga))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a117e305709ae9cb8bd0c090168e44f6.setIcon(div_icon_3b765dd6dddf6d1800455669bdb4b511);
+            
+    
+            var marker_72a6471fded2ed81b9917cabf963ea1d = L.marker(
+                [45.52165169397764, -73.5418802823161],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_eabd83ddfe020f9b35e63e860776517b = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #1e90ff; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_83016428df5b95733f81b715234e9497 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3c18a3c1e6cf15ad5b78d1173339ba51 = $(`<div id="html_3c18a3c1e6cf15ad5b78d1173339ba51" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #1e90ff; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #27</h4>             <b>Neighborhood:</b> East (Hochelaga)<br>             <b>Service Time:</b> 15 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.52165, -73.54188         </div>         </div>`)[0];
+                popup_83016428df5b95733f81b715234e9497.setContent(html_3c18a3c1e6cf15ad5b78d1173339ba51);
+            
+        
+
+        marker_72a6471fded2ed81b9917cabf963ea1d.bindPopup(popup_83016428df5b95733f81b715234e9497)
+        ;
+
+        
+    
+    
+            marker_72a6471fded2ed81b9917cabf963ea1d.bindTooltip(
+                `<div>
+                     Shop #27 (East (Hochelaga))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_72a6471fded2ed81b9917cabf963ea1d.setIcon(div_icon_eabd83ddfe020f9b35e63e860776517b);
+            
+    
+            var marker_4afbe8c4ca1c6c939ef25ab38f6b978f = L.marker(
+                [45.48422375953719, -73.52395913537228],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_fcc85cbea83f5a803a3bef4ce59f24b5 = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #1e90ff; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_bf3a5f8f4ec4b10b2182084a3cd11905 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4477015bade338ac86baf1d8b162d3f9 = $(`<div id="html_4477015bade338ac86baf1d8b162d3f9" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #1e90ff; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #28</h4>             <b>Neighborhood:</b> East (Hochelaga)<br>             <b>Service Time:</b> 15 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.48422, -73.52396         </div>         </div>`)[0];
+                popup_bf3a5f8f4ec4b10b2182084a3cd11905.setContent(html_4477015bade338ac86baf1d8b162d3f9);
+            
+        
+
+        marker_4afbe8c4ca1c6c939ef25ab38f6b978f.bindPopup(popup_bf3a5f8f4ec4b10b2182084a3cd11905)
+        ;
+
+        
+    
+    
+            marker_4afbe8c4ca1c6c939ef25ab38f6b978f.bindTooltip(
+                `<div>
+                     Shop #28 (East (Hochelaga))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4afbe8c4ca1c6c939ef25ab38f6b978f.setIcon(div_icon_fcc85cbea83f5a803a3bef4ce59f24b5);
+            
+    
+            var marker_9a0aed4a601ca40a455bdf3fd20c1576 = L.marker(
+                [45.516045906018924, -73.54793027351874],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_08ee1989c33152675b1502c37925b100 = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #1e90ff; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_81412711a4d39a71fd6647605269cca2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fec804bd26eed8682264e9eb1f0654fb = $(`<div id="html_fec804bd26eed8682264e9eb1f0654fb" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #1e90ff; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #29</h4>             <b>Neighborhood:</b> East (Hochelaga)<br>             <b>Service Time:</b> 15 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.51605, -73.54793         </div>         </div>`)[0];
+                popup_81412711a4d39a71fd6647605269cca2.setContent(html_fec804bd26eed8682264e9eb1f0654fb);
+            
+        
+
+        marker_9a0aed4a601ca40a455bdf3fd20c1576.bindPopup(popup_81412711a4d39a71fd6647605269cca2)
+        ;
+
+        
+    
+    
+            marker_9a0aed4a601ca40a455bdf3fd20c1576.bindTooltip(
+                `<div>
+                     Shop #29 (East (Hochelaga))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9a0aed4a601ca40a455bdf3fd20c1576.setIcon(div_icon_08ee1989c33152675b1502c37925b100);
+            
+    
+            var marker_189262ae5ac998f7a74df40469e58536 = L.marker(
+                [45.52642802628721, -73.52355388893453],
+                {
+}
+            ).addTo(feature_group_f64deb88a04acd4e57c9a880b9ebe99e);
+        
+    
+            var div_icon_66ad5657d6dab25ee920bd68d636d623 = L.divIcon({
+  "html": "\u003cdiv style=\"width:20px; height:20px; margin-left:-10px; margin-top:-10px;\"\u003e\n            \u003csvg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" style=\"fill: #1e90ff; opacity: 0.75; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25));\"\u003e\n                \u003cpath d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/\u003e\n            \u003c/svg\u003e\n            \u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+        var popup_2e3cf60376b9a86cb2d1aa52e7cdb50b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_87e12f0a981b7388f82f19fe4587b1e3 = $(`<div id="html_87e12f0a981b7388f82f19fe4587b1e3" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 200px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #1e90ff; border-bottom: 1px solid #eee; padding-bottom: 4px;">Store #30</h4>             <b>Neighborhood:</b> East (Hochelaga)<br>             <b>Service Time:</b> 15 mins<br>             <b>Priority Status:</b> Regular Store<br>             <b>GPS Coords:</b> 45.52643, -73.52355         </div>         </div>`)[0];
+                popup_2e3cf60376b9a86cb2d1aa52e7cdb50b.setContent(html_87e12f0a981b7388f82f19fe4587b1e3);
+            
+        
+
+        marker_189262ae5ac998f7a74df40469e58536.bindPopup(popup_2e3cf60376b9a86cb2d1aa52e7cdb50b)
+        ;
+
+        
+    
+    
+            marker_189262ae5ac998f7a74df40469e58536.bindTooltip(
+                `<div>
+                     Shop #30 (East (Hochelaga))
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_189262ae5ac998f7a74df40469e58536.setIcon(div_icon_66ad5657d6dab25ee920bd68d636d623);
+            
+    
+            feature_group_f64deb88a04acd4e57c9a880b9ebe99e.addTo(map_77efd45720c0cae01c254195a83fec10);
+        
+    
+            var marker_f110cf7647cfae58fcabb62aec8cd978 = L.marker(
+                [45.448, -73.70307692307692],
+                {
+}
+            ).addTo(map_77efd45720c0cae01c254195a83fec10);
+        
+    
+            var icon_728ec5f5e7aba442da4dcfdb8beddd8f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_373246cc78748a83a61fe85123a275b0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_be455a802e88518966f6d79f2905afc4 = $(`<div id="html_be455a802e88518966f6d79f2905afc4" style="width: 100.0%; height: 100.0%;"><b>Driver's Home Depot</b><br>Start of the day (Clock-in)</div>`)[0];
+                popup_373246cc78748a83a61fe85123a275b0.setContent(html_be455a802e88518966f6d79f2905afc4);
+            
+        
+
+        marker_f110cf7647cfae58fcabb62aec8cd978.bindPopup(popup_373246cc78748a83a61fe85123a275b0)
+        ;
+
+        
+    
+    
+            marker_f110cf7647cfae58fcabb62aec8cd978.bindTooltip(
+                `<div>
+                     Driver's Home Depot (Dorval/Lachine)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f110cf7647cfae58fcabb62aec8cd978.setIcon(icon_728ec5f5e7aba442da4dcfdb8beddd8f);
+            
+    
+            var feature_group_8d3ba433b1efaa38e1506e7664ce02b2 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_9ecd9becb33aac2c380b421c78074ef1 = L.polyline.antPath(
+              [[45.448, -73.70307692307692], [45.488951479014766, -73.67279710524579], [45.50365556664062, -73.6763812252627], [45.50987882447367, -73.67279685519046], [45.494578533375964, -73.66096716241307], [45.48556095559616, -73.64603385295625], [45.50176903983398, -73.64517814327151], [45.52565645198672, -73.65754214797136], [45.52435532088819, -73.65936597457355], [45.52173549662255, -73.64148539852854], [45.53927773336631, -73.62953050417637], [45.530160356294, -73.62648040995683], [45.52754383790076, -73.62420703760235], [45.52851747849028, -73.61511190855789], [45.53342547175286, -73.61391521895277], [45.52045901202547, -73.61453786742625], [45.502845499794105, -73.605677434316], [45.50113832915353, -73.6033698956942], [45.486941501692286, -73.60258755403842], [45.531865430771724, -73.58509231974574], [45.51461786769162, -73.55721028549321], [45.516045906018924, -73.54793027351874], [45.52165169397764, -73.5418802823161], [45.521566847228286, -73.54187662054159], [45.53479424507876, -73.53210003740134], [45.52642802628721, -73.52355388893453], [45.48422375953719, -73.52395913537228]],
+              {
+  "stroke": true,
+  "color": "#2c3e50",
+  "weight": 4.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#2c3e50",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#2ed573",
+}
+        ).addTo(feature_group_8d3ba433b1efaa38e1506e7664ce02b2);
+        
+    
+            ant_path_9ecd9becb33aac2c380b421c78074ef1.bindTooltip(
+                `<div>
+                     Optimized Day 1 Path
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_8d3ba433b1efaa38e1506e7664ce02b2.addTo(map_77efd45720c0cae01c254195a83fec10);
+        
+    
+            var feature_group_d5c61ca110db0770524a29c9a94356a5 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_8b79143149463eefb98f3382ef1e9026 = L.polyline.antPath(
+              [[45.448, -73.70307692307692], [45.472844588126385, -73.54848138492868], [45.56213343401386, -73.60338815693376], [45.51165848152938, -73.66166543059259], [45.51161686443574, -73.67133664089476]],
+              {
+  "stroke": true,
+  "color": "#2c3e50",
+  "weight": 4.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#2c3e50",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#ffa502",
+}
+        ).addTo(feature_group_d5c61ca110db0770524a29c9a94356a5);
+        
+    
+            ant_path_8b79143149463eefb98f3382ef1e9026.bindTooltip(
+                `<div>
+                     Optimized Day 2 Path
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_48a8b4f8248d3e4e2aec847cc014f503 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_75868be398eab2f0079d755cd0ff051e = L.polyline.antPath(
+              [[45.448, -73.70307692307692], [45.50365556664062, -73.6763812252627], [45.50987882447367, -73.67279685519046], [45.51161686443574, -73.67133664089476], [45.52565645198672, -73.65754214797136], [45.52435532088819, -73.65936597457355], [45.52173549662255, -73.64148539852854], [45.52754383790076, -73.62420703760235], [45.530160356294, -73.62648040995683], [45.53927773336631, -73.62953050417637], [45.53342547175286, -73.61391521895277], [45.52851747849028, -73.61511190855789], [45.52045901202547, -73.61453786742625], [45.531865430771724, -73.58509231974574], [45.53479424507876, -73.53210003740134], [45.521566847228286, -73.54187662054159], [45.52165169397764, -73.5418802823161], [45.516045906018924, -73.54793027351874], [45.51461786769162, -73.55721028549321], [45.486941501692286, -73.60258755403842], [45.50113832915353, -73.6033698956942], [45.502845499794105, -73.605677434316], [45.50176903983398, -73.64517814327151], [45.48556095559616, -73.64603385295625], [45.494578533375964, -73.66096716241307], [45.488951479014766, -73.67279710524579], [45.448, -73.70307692307692]],
+              {
+  "stroke": true,
+  "color": "#ff4757",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#ff4757",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#ffffff",
+}
+        ).addTo(feature_group_48a8b4f8248d3e4e2aec847cc014f503);
+        
+    
+            ant_path_75868be398eab2f0079d755cd0ff051e.bindTooltip(
+                `<div>
+                     Old System Day 1 Path
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_769539756779320c4ff0504bffe1680a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_d3bb21e87908cce77d07036f0425348d = L.polyline.antPath(
+              [[45.448, -73.70307692307692], [45.51165848152938, -73.66166543059259], [45.56213343401386, -73.60338815693376], [45.52642802628721, -73.52355388893453], [45.48422375953719, -73.52395913537228], [45.472844588126385, -73.54848138492868], [45.448, -73.70307692307692]],
+              {
+  "stroke": true,
+  "color": "#d211e2",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d211e2",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#ffffff",
+}
+        ).addTo(feature_group_769539756779320c4ff0504bffe1680a);
+        
+    
+            ant_path_d3bb21e87908cce77d07036f0425348d.bindTooltip(
+                `<div>
+                     Old System Day 2 Path
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var layer_control_26ef63268a0cadf0b93a5dc15424b97f_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_c0501eb50ba3afab7bcf222f42ef089c,
+                    "Sleek Dark Mode (Recommended)" : tile_layer_afb7b849c30f60922ea258ceda24cd6d,
+                    "Standard Street Map" : tile_layer_684234a8bd2c9c624835b87530b1a18f,
+                },
+                overlays :  {
+                    "Neighborhood Service Zones" : feature_group_d23170b862299ba3946e57406d39451b,
+                    "Shop Locations (All)" : feature_group_f64deb88a04acd4e57c9a880b9ebe99e,
+                    "Optimized Route: Day 1 (Contiguous)" : feature_group_8d3ba433b1efaa38e1506e7664ce02b2,
+                    "Optimized Route: Day 2 (Resume \u0026 Carryover)" : feature_group_d5c61ca110db0770524a29c9a94356a5,
+                    "Old System Route: Day 1 (Backtracking)" : feature_group_48a8b4f8248d3e4e2aec847cc014f503,
+                    "Old System Route: Day 2" : feature_group_769539756779320c4ff0504bffe1680a,
+                },
+            };
+            let layer_control_26ef63268a0cadf0b93a5dc15424b97f = L.control.layers(
+                layer_control_26ef63268a0cadf0b93a5dc15424b97f_layers.base_layers,
+                layer_control_26ef63268a0cadf0b93a5dc15424b97f_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_77efd45720c0cae01c254195a83fec10);
+
+        
+</script>
+</html>

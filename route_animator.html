@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VRP District Routing Simulator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --panel-bg: rgba(18, 25, 41, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --primary-accent: #6c5ce7;
+            --accent-cyan: #00d2d3;
+            --color-a: #ff4757;
+            --color-b: #2ed573;
+            --color-c: #1e90ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+        }
+        
+        /* Layout */
+        .sidebar {
+            width: 380px;
+            background: var(--panel-bg);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid var(--border-color);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            z-index: 10;
+            box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+        }
+        
+        .main-content {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        /* Typography */
+        h1 {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Card & Panels */
+        .panel {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+        }
+        
+        /* Controls */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn.active {
+            background: var(--primary-accent);
+            border-color: var(--primary-accent);
+            box-shadow: 0 4px 14px rgba(108, 92, 231, 0.4);
+        }
+        
+        .play-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #00h, var(--accent-cyan));
+            background: var(--accent-cyan);
+            border: none;
+            color: #0b0f19;
+            font-weight: 800;
+            font-size: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+        
+        .play-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 210, 211, 0.4);
+        }
+        
+        /* Slider */
+        .slider-container {
+            margin-top: 15px;
+        }
+        
+        .slider-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        
+        /* Stats Table */
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        
+        .stats-table th {
+            text-align: left;
+            padding: 8px 0;
+            color: var(--text-secondary);
+            font-weight: 400;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .stats-table td {
+            padding: 10px 0;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+        
+        .badge {
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+        
+        /* Simulator Canvas Area */
+        #svg-container {
+            width: 90%;
+            height: 90%;
+            background: radial-gradient(circle at center, #131b2e 0%, #080b13 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Log Output */
+        .console-log {
+            font-family: monospace;
+            font-size: 11px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+            padding: 12px;
+            max-height: 150px;
+            overflow-y: auto;
+            color: #00ffcc;
+            border-left: 3px solid var(--accent-cyan);
+        }
+        
+        .log-entry {
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div>
+            <h1>VRP 排线仿真对比</h1>
+            <div class="subtitle">片区约束 vs 传统最短路</div>
+        </div>
+        
+        <div class="panel">
+            <h3>算法模式选择</h3>
+            <div class="btn-group">
+                <button class="btn active" id="mode-opt" onclick="setMode('optimized')">片区包干 (优化)</button>
+                <button class="btn" id="mode-base" onclick="setMode('baseline')">最短路径 (原系统)</button>
+            </div>
+            
+            <h3>展示天数</h3>
+            <div class="btn-group" id="day-buttons">
+                <!-- Populated dynamically -->
+            </div>
+            
+            <button class="play-btn" id="play-btn" onclick="togglePlay()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                开始动画播放
+            </button>
+            
+            <div class="slider-container">
+                <div class="slider-label">
+                    <span>播放速度</span>
+                    <span id="speed-val">1.0x</span>
+                </div>
+                <input type="range" id="speed-slider" min="0.5" max="3" step="0.5" value="1" oninput="updateSpeed(this.value)">
+            </div>
+        </div>
+        
+        <div class="panel">
+            <h3>指标实时监控</h3>
+            <table class="stats-table">
+                <tr>
+                    <th>指标项</th>
+                    <th style="text-align: right;">当前值</th>
+                </tr>
+                <tr>
+                    <td>配送天数 / 当前天</td>
+                    <td style="text-align: right;" id="stat-day">-</td>
+                </tr>
+                <tr>
+                    <td>已拜访门店数 / 总数</td>
+                    <td style="text-align: right;" id="stat-visits">-</td>
+                </tr>
+                <tr>
+                    <td>片区切换次数 (折腾指数)</td>
+                    <td style="text-align: right; color: var(--color-a);" id="stat-switches">-</td>
+                </tr>
+                <tr>
+                    <td>当天已用工时 / 上限</td>
+                    <td style="text-align: right;" id="stat-time">-</td>
+                </tr>
+                <tr>
+                    <td>VIP 强单配送比例</td>
+                    <td style="text-align: right; color: var(--color-b);" id="stat-mandatory">-</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="panel">
+            <h3>控制台路线日志</h3>
+            <div class="console-log" id="console-log">
+                <div class="log-entry">> 等待开始动画播放...</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <div id="svg-container">
+            <svg id="canvas" viewBox="-10 -10 120 120">
+                <!-- SVG map elements will be rendered here by JS -->
+            </svg>
+        </div>
+    </div>
+
+    <script>
+        const simData = {
+    "depot": {
+        "coords": [
+            20.0,
+            32.0
+        ],
+        "name": "Driver_Home"
+    },
+    "shops": [
+        {
+            "id": 1,
+            "name": "Shop_A_1",
+            "district": "A",
+            "coords": [
+                32.235213688550544,
+                47.91462038234392
+            ],
+            "is_mandatory": false,
+            "service_time": 20,
+            "gps": [
+                -73.66166543059259,
+                45.51165848152938
+            ]
+        },
+        {
+            "id": 2,
+            "name": "Shop_A_2",
+            "district": "A",
+            "coords": [
+                29.37781064472967,
+                47.904216108933845
+            ],
+            "is_mandatory": false,
+            "service_time": 20,
+            "gps": [
+                -73.67133664089476,
+                45.51161686443574
+            ]
+        },
+        {
+            "id": 3,
+            "name": "Shop_A_3",
+            "district": "A",
+            "coords": [
+                32.914598421453114,
+                51.08883022204715
+            ],
+            "is_mandatory": false,
+            "service_time": 10,
+            "gps": [
+                -73.65936597457355,
+                45.52435532088819
+            ]
+        },
+        {
+            "id": 4,
+            "name": "Shop_A_4",
+            "district": "A",
+            "coords": [
+                36.853634353836114,
+                41.39023889903991
+            ],
+            "is_mandatory": true,
+            "service_time": 20,
+            "gps": [
+                -73.64603385295625,
+                45.48556095559616
+            ]
+        },
+        {
+            "id": 5,
+            "name": "Shop_A_5",
+            "district": "A",
+            "coords": [
+                28.94630981374499,
+                42.237869753691356
+            ],
+            "is_mandatory": false,
+            "service_time": 10,
+            "gps": [
+                -73.67279710524579,
+                45.488951479014766
+            ]
+        },
+        {
+            "id": 6,
+            "name": "Shop_A_6",
+            "district": "A",
+            "coords": [
+                28.946383693728688,
+                47.46970611841562
+            ],
+            "is_mandatory": true,
+            "service_time": 10,
+            "gps": [
+                -73.67279685519046,
+                45.50987882447367
+            ]
+        },
+        {
+            "id": 7,
+            "name": "Shop_A_7",
+            "district": "A",
+            "coords": [
+                37.10645766978326,
+                45.44225995849509
+            ],
+            "is_mandatory": false,
+            "service_time": 15,
+            "gps": [
+                -73.64517814327151,
+                45.50176903983398
+            ]
+        },
+        {
+            "id": 8,
+            "name": "Shop_A_8",
+            "district": "A",
+            "coords": [
+                33.45345628118809,
+                51.41411299667873
+            ],
+            "is_mandatory": false,
+            "service_time": 15,
+            "gps": [
+                -73.65754214797136,
+                45.52565645198672
+            ]
+        },
+        {
+            "id": 9,
+            "name": "Shop_A_9",
+            "district": "A",
+            "coords": [
+                27.887365263292715,
+                45.91389166015455
+            ],
+            "is_mandatory": true,
+            "service_time": 20,
+            "gps": [
+                -73.6763812252627,
+                45.50365556664062
+            ]
+        },
+        {
+            "id": 10,
+            "name": "Shop_A_10",
+            "district": "A",
+            "coords": [
+                32.44152019613684,
+                43.64463334399119
+            ],
+            "is_mandatory": false,
+            "service_time": 10,
+            "gps": [
+                -73.66096716241307,
+                45.494578533375964
+            ]
+        },
+        {
+            "id": 11,
+            "name": "Shop_B_11",
+            "district": "B",
+            "coords": [
+                46.34323076395406,
+                53.35636793821444
+            ],
+            "is_mandatory": true,
+            "service_time": 10,
+            "gps": [
+                -73.61391521895277,
+                45.53342547175286
+            ]
+        },
+        {
+            "id": 12,
+            "name": "Shop_B_12",
+            "district": "B",
+            "coords": [
+                49.690040852283126,
+                41.73537542307101
+            ],
+            "is_mandatory": false,
+            "service_time": 10,
+            "gps": [
+                -73.60258755403842,
+                45.486941501692286
+            ]
+        },
+        {
+            "id": 13,
+            "name": "Shop_B_13",
+            "district": "B",
+            "coords": [
+                42.630787967299085,
+                52.54008907349811
+            ],
+            "is_mandatory": true,
+            "service_time": 20,
+            "gps": [
+                -73.62648040995683,
+                45.530160356294
+            ]
+        },
+        {
+            "id": 14,
+            "name": "Shop_B_14",
+            "district": "B",
+            "coords": [
+                46.15926644224231,
+                50.114753006366065
+            ],
+            "is_mandatory": false,
+            "service_time": 10,
+            "gps": [
+                -73.61453786742625,
+                45.52045901202547
+            ]
+        },
+        {
+            "id": 15,
+            "name": "Shop_B_15",
+            "district": "B",
+            "coords": [
+                45.98966338062084,
+                52.1293696225701
+            ],
+            "is_mandatory": false,
+            "service_time": 20,
+            "gps": [
+                -73.61511190855789,
+                45.52851747849028
+            ]
+        },
+        {
+            "id": 16,
+            "name": "Shop_B_16",
+            "district": "B",
+            "coords": [
+                54.85908734784843,
+                52.96635769293043
+            ],
+            "is_mandatory": false,
+            "service_time": 10,
+            "gps": [
+                -73.58509231974574,
+                45.531865430771724
+            ]
+        },
+        {
+            "id": 17,
+            "name": "Shop_B_17",
+            "district": "B",
+            "coords": [
+                49.45349908775234,
+                60.53335850346371
+            ],
+            "is_mandatory": false,
+            "service_time": 15,
+            "gps": [
+                -73.60338815693376,
+                45.56213343401386
+            ]
+        },
+        {
+            "id": 18,
+            "name": "Shop_B_18",
+            "district": "B",
+            "coords": [
+                41.729623766072834,
+                54.81943334157816
+            ],
+            "is_mandatory": true,
+            "service_time": 20,
+            "gps": [
+                -73.62953050417637,
+                45.53927773336631
+            ]
+        },
+        {
+            "id": 19,
+            "name": "Shop_B_19",
+            "district": "B",
+            "coords": [
+                38.19749588929331,
+                50.43387415563616
+            ],
+            "is_mandatory": false,
+            "service_time": 15,
+            "gps": [
+                -73.64148539852854,
+                45.52173549662255
+            ]
+        },
+        {
+            "id": 20,
+            "name": "Shop_B_20",
+            "district": "B",
+            "coords": [
+                43.30246616294324,
+                51.885959475189395
+            ],
+            "is_mandatory": true,
+            "service_time": 20,
+            "gps": [
+                -73.62420703760235,
+                45.52754383790076
+            ]
+        },
+        {
+            "id": 21,
+            "name": "Shop_B_21",
+            "district": "B",
+            "coords": [
+                48.777121679364804,
+                45.71137494852574
+            ],
+            "is_mandatory": false,
+            "service_time": 10,
+            "gps": [
+                -73.605677434316,
+                45.502845499794105
+            ]
+        },
+        {
+            "id": 22,
+            "name": "Shop_B_22",
+            "district": "B",
+            "coords": [
+                49.45889445398729,
+                45.28458228838184
+            ],
+            "is_mandatory": false,
+            "service_time": 15,
+            "gps": [
+                -73.6033698956942,
+                45.50113832915353
+            ]
+        },
+        {
+            "id": 23,
+            "name": "Shop_C_23",
+            "district": "C",
+            "coords": [
+                65.6759544528885,
+                38.21114703159615
+            ],
+            "is_mandatory": false,
+            "service_time": 20,
+            "gps": [
+                -73.54848138492868,
+                45.472844588126385
+            ]
+        },
+        {
+            "id": 24,
+            "name": "Shop_C_24",
+            "district": "C",
+            "coords": [
+                70.5158980405141,
+                53.698561269688504
+            ],
+            "is_mandatory": false,
+            "service_time": 10,
+            "gps": [
+                -73.53210003740134,
+                45.53479424507876
+            ]
+        },
+        {
+            "id": 25,
+            "name": "Shop_C_25",
+            "district": "C",
+            "coords": [
+                67.62736211271435,
+                50.39171180707177
+            ],
+            "is_mandatory": true,
+            "service_time": 20,
+            "gps": [
+                -73.54187662054159,
+                45.521566847228286
+            ]
+        },
+        {
+            "id": 26,
+            "name": "Shop_C_26",
+            "district": "C",
+            "coords": [
+                63.09696110427694,
+                48.654466922903595
+            ],
+            "is_mandatory": false,
+            "service_time": 15,
+            "gps": [
+                -73.55721028549321,
+                45.51461786769162
+            ]
+        },
+        {
+            "id": 27,
+            "name": "Shop_C_27",
+            "district": "C",
+            "coords": [
+                67.62628022478786,
+                50.41292349440976
+            ],
+            "is_mandatory": false,
+            "service_time": 15,
+            "gps": [
+                -73.5418802823161,
+                45.52165169397764
+            ]
+        },
+        {
+            "id": 28,
+            "name": "Shop_C_28",
+            "district": "C",
+            "coords": [
+                72.92116454909686,
+                41.05593988429598
+            ],
+            "is_mandatory": false,
+            "service_time": 15,
+            "gps": [
+                -73.52395913537228,
+                45.48422375953719
+            ]
+        },
+        {
+            "id": 29,
+            "name": "Shop_C_29",
+            "district": "C",
+            "coords": [
+                65.83878282400522,
+                49.0114765047312
+            ],
+            "is_mandatory": false,
+            "service_time": 15,
+            "gps": [
+                -73.54793027351874,
+                45.516045906018924
+            ]
+        },
+        {
+            "id": 30,
+            "name": "Shop_C_30",
+            "district": "C",
+            "coords": [
+                73.04089645116302,
+                51.607006571802856
+            ],
+            "is_mandatory": false,
+            "service_time": 15,
+            "gps": [
+                -73.52355388893453,
+                45.52642802628721
+            ]
+        }
+    ],
+    "baseline": [
+        {
+            "day": 1,
+            "total_time": 479,
+            "district_sequence": [
+                "A",
+                "B",
+                "C",
+                "B",
+                "A"
+            ],
+            "visited_shops": [
+                {
+                    "id": 9,
+                    "name": "Shop_A_9",
+                    "district": "A",
+                    "coords": [
+                        27.887365263292715,
+                        45.91389166015455
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": true
+                },
+                {
+                    "id": 6,
+                    "name": "Shop_A_6",
+                    "district": "A",
+                    "coords": [
+                        28.946383693728688,
+                        47.46970611841562
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": true
+                },
+                {
+                    "id": 2,
+                    "name": "Shop_A_2",
+                    "district": "A",
+                    "coords": [
+                        29.37781064472967,
+                        47.904216108933845
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 8,
+                    "name": "Shop_A_8",
+                    "district": "A",
+                    "coords": [
+                        33.45345628118809,
+                        51.41411299667873
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 3,
+                    "name": "Shop_A_3",
+                    "district": "A",
+                    "coords": [
+                        32.914598421453114,
+                        51.08883022204715
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 19,
+                    "name": "Shop_B_19",
+                    "district": "B",
+                    "coords": [
+                        38.19749588929331,
+                        50.43387415563616
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 20,
+                    "name": "Shop_B_20",
+                    "district": "B",
+                    "coords": [
+                        43.30246616294324,
+                        51.885959475189395
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": true
+                },
+                {
+                    "id": 13,
+                    "name": "Shop_B_13",
+                    "district": "B",
+                    "coords": [
+                        42.630787967299085,
+                        52.54008907349811
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": true
+                },
+                {
+                    "id": 18,
+                    "name": "Shop_B_18",
+                    "district": "B",
+                    "coords": [
+                        41.729623766072834,
+                        54.81943334157816
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": true
+                },
+                {
+                    "id": 11,
+                    "name": "Shop_B_11",
+                    "district": "B",
+                    "coords": [
+                        46.34323076395406,
+                        53.35636793821444
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": true
+                },
+                {
+                    "id": 15,
+                    "name": "Shop_B_15",
+                    "district": "B",
+                    "coords": [
+                        45.98966338062084,
+                        52.1293696225701
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 14,
+                    "name": "Shop_B_14",
+                    "district": "B",
+                    "coords": [
+                        46.15926644224231,
+                        50.114753006366065
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 16,
+                    "name": "Shop_B_16",
+                    "district": "B",
+                    "coords": [
+                        54.85908734784843,
+                        52.96635769293043
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 24,
+                    "name": "Shop_C_24",
+                    "district": "C",
+                    "coords": [
+                        70.5158980405141,
+                        53.698561269688504
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 25,
+                    "name": "Shop_C_25",
+                    "district": "C",
+                    "coords": [
+                        67.62736211271435,
+                        50.39171180707177
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": true
+                },
+                {
+                    "id": 27,
+                    "name": "Shop_C_27",
+                    "district": "C",
+                    "coords": [
+                        67.62628022478786,
+                        50.41292349440976
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 29,
+                    "name": "Shop_C_29",
+                    "district": "C",
+                    "coords": [
+                        65.83878282400522,
+                        49.0114765047312
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 26,
+                    "name": "Shop_C_26",
+                    "district": "C",
+                    "coords": [
+                        63.09696110427694,
+                        48.654466922903595
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 12,
+                    "name": "Shop_B_12",
+                    "district": "B",
+                    "coords": [
+                        49.690040852283126,
+                        41.73537542307101
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 22,
+                    "name": "Shop_B_22",
+                    "district": "B",
+                    "coords": [
+                        49.45889445398729,
+                        45.28458228838184
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 21,
+                    "name": "Shop_B_21",
+                    "district": "B",
+                    "coords": [
+                        48.777121679364804,
+                        45.71137494852574
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 7,
+                    "name": "Shop_A_7",
+                    "district": "A",
+                    "coords": [
+                        37.10645766978326,
+                        45.44225995849509
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 4,
+                    "name": "Shop_A_4",
+                    "district": "A",
+                    "coords": [
+                        36.853634353836114,
+                        41.39023889903991
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": true
+                },
+                {
+                    "id": 10,
+                    "name": "Shop_A_10",
+                    "district": "A",
+                    "coords": [
+                        32.44152019613684,
+                        43.64463334399119
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 5,
+                    "name": "Shop_A_5",
+                    "district": "A",
+                    "coords": [
+                        28.94630981374499,
+                        42.237869753691356
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": false
+                }
+            ]
+        },
+        {
+            "day": 2,
+            "total_time": 189,
+            "district_sequence": [
+                "A",
+                "B",
+                "C"
+            ],
+            "visited_shops": [
+                {
+                    "id": 1,
+                    "name": "Shop_A_1",
+                    "district": "A",
+                    "coords": [
+                        32.235213688550544,
+                        47.91462038234392
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 17,
+                    "name": "Shop_B_17",
+                    "district": "B",
+                    "coords": [
+                        49.45349908775234,
+                        60.53335850346371
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 30,
+                    "name": "Shop_C_30",
+                    "district": "C",
+                    "coords": [
+                        73.04089645116302,
+                        51.607006571802856
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 28,
+                    "name": "Shop_C_28",
+                    "district": "C",
+                    "coords": [
+                        72.92116454909686,
+                        41.05593988429598
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 23,
+                    "name": "Shop_C_23",
+                    "district": "C",
+                    "coords": [
+                        65.6759544528885,
+                        38.21114703159615
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": false
+                }
+            ]
+        }
+    ],
+    "optimized": [
+        {
+            "day": 1,
+            "total_time": 472,
+            "district_sequence": [
+                "A",
+                "B",
+                "C"
+            ],
+            "visited_shops": [
+                {
+                    "id": 5,
+                    "name": "Shop_A_5",
+                    "district": "A",
+                    "coords": [
+                        28.94630981374499,
+                        42.237869753691356
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 9,
+                    "name": "Shop_A_9",
+                    "district": "A",
+                    "coords": [
+                        27.887365263292715,
+                        45.91389166015455
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": true
+                },
+                {
+                    "id": 6,
+                    "name": "Shop_A_6",
+                    "district": "A",
+                    "coords": [
+                        28.946383693728688,
+                        47.46970611841562
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": true
+                },
+                {
+                    "id": 10,
+                    "name": "Shop_A_10",
+                    "district": "A",
+                    "coords": [
+                        32.44152019613684,
+                        43.64463334399119
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 4,
+                    "name": "Shop_A_4",
+                    "district": "A",
+                    "coords": [
+                        36.853634353836114,
+                        41.39023889903991
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": true
+                },
+                {
+                    "id": 7,
+                    "name": "Shop_A_7",
+                    "district": "A",
+                    "coords": [
+                        37.10645766978326,
+                        45.44225995849509
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 8,
+                    "name": "Shop_A_8",
+                    "district": "A",
+                    "coords": [
+                        33.45345628118809,
+                        51.41411299667873
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 3,
+                    "name": "Shop_A_3",
+                    "district": "A",
+                    "coords": [
+                        32.914598421453114,
+                        51.08883022204715
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 19,
+                    "name": "Shop_B_19",
+                    "district": "B",
+                    "coords": [
+                        38.19749588929331,
+                        50.43387415563616
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 18,
+                    "name": "Shop_B_18",
+                    "district": "B",
+                    "coords": [
+                        41.729623766072834,
+                        54.81943334157816
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": true
+                },
+                {
+                    "id": 13,
+                    "name": "Shop_B_13",
+                    "district": "B",
+                    "coords": [
+                        42.630787967299085,
+                        52.54008907349811
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": true
+                },
+                {
+                    "id": 20,
+                    "name": "Shop_B_20",
+                    "district": "B",
+                    "coords": [
+                        43.30246616294324,
+                        51.885959475189395
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": true
+                },
+                {
+                    "id": 15,
+                    "name": "Shop_B_15",
+                    "district": "B",
+                    "coords": [
+                        45.98966338062084,
+                        52.1293696225701
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 11,
+                    "name": "Shop_B_11",
+                    "district": "B",
+                    "coords": [
+                        46.34323076395406,
+                        53.35636793821444
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": true
+                },
+                {
+                    "id": 14,
+                    "name": "Shop_B_14",
+                    "district": "B",
+                    "coords": [
+                        46.15926644224231,
+                        50.114753006366065
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 21,
+                    "name": "Shop_B_21",
+                    "district": "B",
+                    "coords": [
+                        48.777121679364804,
+                        45.71137494852574
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 22,
+                    "name": "Shop_B_22",
+                    "district": "B",
+                    "coords": [
+                        49.45889445398729,
+                        45.28458228838184
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 12,
+                    "name": "Shop_B_12",
+                    "district": "B",
+                    "coords": [
+                        49.690040852283126,
+                        41.73537542307101
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 16,
+                    "name": "Shop_B_16",
+                    "district": "B",
+                    "coords": [
+                        54.85908734784843,
+                        52.96635769293043
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 26,
+                    "name": "Shop_C_26",
+                    "district": "C",
+                    "coords": [
+                        63.09696110427694,
+                        48.654466922903595
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 29,
+                    "name": "Shop_C_29",
+                    "district": "C",
+                    "coords": [
+                        65.83878282400522,
+                        49.0114765047312
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 27,
+                    "name": "Shop_C_27",
+                    "district": "C",
+                    "coords": [
+                        67.62628022478786,
+                        50.41292349440976
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 25,
+                    "name": "Shop_C_25",
+                    "district": "C",
+                    "coords": [
+                        67.62736211271435,
+                        50.39171180707177
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": true
+                },
+                {
+                    "id": 24,
+                    "name": "Shop_C_24",
+                    "district": "C",
+                    "coords": [
+                        70.5158980405141,
+                        53.698561269688504
+                    ],
+                    "service_time": 10,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 30,
+                    "name": "Shop_C_30",
+                    "district": "C",
+                    "coords": [
+                        73.04089645116302,
+                        51.607006571802856
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 28,
+                    "name": "Shop_C_28",
+                    "district": "C",
+                    "coords": [
+                        72.92116454909686,
+                        41.05593988429598
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                }
+            ]
+        },
+        {
+            "day": 2,
+            "total_time": 153,
+            "district_sequence": [
+                "C",
+                "B",
+                "A"
+            ],
+            "visited_shops": [
+                {
+                    "id": 23,
+                    "name": "Shop_C_23",
+                    "district": "C",
+                    "coords": [
+                        65.6759544528885,
+                        38.21114703159615
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 17,
+                    "name": "Shop_B_17",
+                    "district": "B",
+                    "coords": [
+                        49.45349908775234,
+                        60.53335850346371
+                    ],
+                    "service_time": 15,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 1,
+                    "name": "Shop_A_1",
+                    "district": "A",
+                    "coords": [
+                        32.235213688550544,
+                        47.91462038234392
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": false
+                },
+                {
+                    "id": 2,
+                    "name": "Shop_A_2",
+                    "district": "A",
+                    "coords": [
+                        29.37781064472967,
+                        47.904216108933845
+                    ],
+                    "service_time": 20,
+                    "is_mandatory": false
+                }
+            ]
+        }
+    ]
+};
+        
+        let activeMode = "optimized";
+        let activeDay = 0; // 0 for all days
+        let isPlaying = false;
+        let playInterval = null;
+        let animSpeed = 1000; // ms per step
+        
+        // Navigation states
+        let routeSteps = []; // list of steps to animate: { type: 'travel'|'service', from: [x,y], to: [x,y], shop: shop }
+        let currentStepIndex = 0;
+        let animatedVisitedShopIds = new Set();
+        let currentDayWorkTime = 0;
+
+        function init() {
+            setupDayButtons();
+            renderMapBase();
+            buildRouteSteps();
+            updateStats();
+        }
+
+        function setupDayButtons() {
+            const container = document.getElementById("day-buttons");
+            const schedules = simData[activeMode];
+            let html = `<button class="btn active" id="day-btn-0" onclick="setDay(0)">全部天</button>`;
+            schedules.forEach(s => {
+                html += `<button class="btn" id="day-btn-${s.day}" onclick="setDay(${s.day})">第 ${s.day} 天</button>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function setMode(mode) {
+            if (activeMode === mode) return;
+            activeMode = mode;
+            document.getElementById("mode-opt").classList.toggle("active", mode === "optimized");
+            document.getElementById("mode-base").classList.toggle("active", mode === "baseline");
+            
+            stopPlay();
+            activeDay = 0;
+            setupDayButtons();
+            buildRouteSteps();
+            renderMapBase();
+            updateStats();
+            logConsole("切换模式为: " + (mode === "optimized" ? "片区包干模式" : "传统最短路径模式"));
+        }
+
+        function setDay(day) {
+            if (activeDay === day) return;
+            activeDay = day;
+            const buttons = document.querySelectorAll("#day-buttons .btn");
+            buttons.forEach(btn => {
+                btn.classList.toggle("active", btn.id === `day-btn-${day}`);
+            });
+            
+            stopPlay();
+            buildRouteSteps();
+            renderMapBase();
+            updateStats();
+            logConsole(`切换视图为: ${day === 0 ? "全部天" : "第 " + day + " 天"}`);
+        }
+
+        function updateSpeed(val) {
+            document.getElementById("speed-val").innerText = val + "x";
+            animSpeed = 1000 / parseFloat(val);
+            if (isPlaying) {
+                stopPlay();
+                startPlay();
+            }
+        }
+
+        function logConsole(text) {
+            const consoleBox = document.getElementById("console-log");
+            consoleBox.innerHTML += `<div class="log-entry">> ${text}</div>`;
+            consoleBox.scrollTop = consoleBox.scrollHeight;
+        }
+
+        // Render base map: Depot and Shop circles
+        function renderMapBase() {
+            const canvas = document.getElementById("canvas");
+            canvas.innerHTML = ""; // Clear
+            
+            // Draw grid lines
+            for (let i = 0; i <= 100; i += 10) {
+                canvas.innerHTML += `<line x1="${i}" y1="0" x2="${i}" y2="100" stroke="rgba(255,255,255,0.03)" stroke-width="0.3" />`;
+                canvas.innerHTML += `<line x1="0" y1="${i}" x2="100" y2="${i}" stroke="rgba(255,255,255,0.03)" stroke-width="0.3" />`;
+            }
+
+            // Draw routes paths as thin background dashes
+            const schedules = simData[activeMode];
+            const colors = ["#ff9f43", "#00d2d3", "#54a0ff", "#5f27cd", "#ff6b6b"];
+            
+            schedules.forEach((s, idx) => {
+                if (activeDay !== 0 && s.day !== activeDay) return;
+                
+                const shops = s.visited_shops;
+                if (shops.length === 0) return;
+                
+                let pathPoints = [simData.depot.coords];
+                shops.forEach(sh => pathPoints.push(sh.coords));
+                if (activeMode === "baseline") {
+                    pathPoints.push(simData.depot.coords);
+                }
+                
+                let pathStr = `M ${pathPoints[0][0]} ${pathPoints[0][1]}`;
+                for(let i=1; i<pathPoints.length; i++) {
+                    pathStr += ` L ${pathPoints[i][0]} ${pathPoints[i][1]}`;
+                }
+                
+                canvas.innerHTML += `<path d="${pathStr}" fill="none" stroke="${colors[idx % colors.length]}" stroke-width="0.8" stroke-dasharray="1.5,1.5" opacity="0.4" id="bg-path-day-${s.day}" />`;
+            });
+
+            // Draw Shops
+            const colorsMap = {"A": "#ff4757", "B": "#2ed573", "C": "#1e90ff"};
+            simData.shops.forEach(shop => {
+                const isVisitedInActiveDay = isShopVisitedInActiveDay(shop.id);
+                const opacity = (activeDay === 0 || isVisitedInActiveDay) ? "1.0" : "0.15";
+                
+                // Draw circle
+                canvas.innerHTML += `
+                    <circle cx="${shop.coords[0]}" cy="${shop.coords[1]}" r="2.2" 
+                            fill="${colorsMap[shop.district]}" 
+                            stroke="${shop.is_mandatory ? '#ffa502' : 'rgba(0,0,0,0.5)'}" 
+                            stroke-width="${shop.is_mandatory ? 0.8 : 0.4}" 
+                            opacity="${opacity}" 
+                            id="shop-node-${shop.id}" />
+                `;
+                
+                // Draw shop label
+                canvas.innerHTML += `
+                    <text x="${shop.coords[0]}" y="${shop.coords[1] - 3.2}" font-size="2.2" 
+                          fill="rgba(255,255,255,0.4)" text-anchor="middle" 
+                          opacity="${opacity}" id="shop-label-${shop.id}">${shop.id}</text>
+                `;
+            });
+
+            // Draw Depot (Home Star)
+            const depot = simData.depot;
+            canvas.innerHTML += `
+                <polygon points="10,6.5 11,8.5 13.2,8.5 11.5,10 12,12 10,10.7 8,12 8.5,10 6.8,8.5 9,8.5" 
+                         fill="gold" stroke="black" stroke-width="0.4" id="depot-node" />
+                <text x="10" y="5" font-size="2.5" fill="gold" font-weight="bold" text-anchor="middle">家 (Start)</text>
+            `;
+            
+            // Draw active animation elements placeholders
+            canvas.innerHTML += `<g id="active-routes-group"></g>`;
+            canvas.innerHTML += `<circle cx="10" cy="10" r="1.8" fill="#ffa502" stroke="#fff" stroke-width="0.5" id="truck" style="display:none;" />`;
+        }
+
+        function isShopVisitedInActiveDay(shopId) {
+            if (activeDay === 0) return true;
+            const schedule = simData[activeMode].find(s => s.day === activeDay);
+            if (!schedule) return false;
+            return schedule.visited_shops.some(sh => sh.id === shopId);
+        }
+
+        function buildRouteSteps() {
+            routeSteps = [];
+            currentStepIndex = 0;
+            animatedVisitedShopIds.clear();
+            currentDayWorkTime = 0;
+            
+            const schedules = simData[activeMode];
+            schedules.forEach(s => {
+                if (activeDay !== 0 && s.day !== activeDay) return;
+                
+                const shops = s.visited_shops;
+                if (shops.length === 0) return;
+                
+                let prevCoords = simData.depot.coords;
+                shops.forEach(sh => {
+                    // Add travel step
+                    routeSteps.push({
+                        type: 'travel',
+                        day: s.day,
+                        from: prevCoords,
+                        to: sh.coords,
+                        shop: sh
+                    });
+                    // Add service step
+                    routeSteps.push({
+                        type: 'service',
+                        day: s.day,
+                        from: sh.coords,
+                        to: sh.coords,
+                        shop: sh
+                    });
+                    prevCoords = sh.coords;
+                });
+                
+                // Add return step (only for baseline)
+                if (activeMode === "baseline") {
+                    routeSteps.push({
+                        type: 'travel',
+                        day: s.day,
+                        from: prevCoords,
+                        to: simData.depot.coords,
+                        shop: null
+                    });
+                }
+            });
+        }
+
+        function togglePlay() {
+            if (isPlaying) {
+                stopPlay();
+            } else {
+                startPlay();
+            }
+        }
+
+        function startPlay() {
+            isPlaying = true;
+            document.getElementById("play-btn").innerHTML = `
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                暂停动画播放
+            `;
+            
+            if (currentStepIndex >= routeSteps.length) {
+                // Restart
+                currentStepIndex = 0;
+                animatedVisitedShopIds.clear();
+                currentDayWorkTime = 0;
+                renderMapBase();
+            }
+            
+            logConsole("开始播放配送轨迹...");
+            playInterval = setInterval(animateNextStep, animSpeed);
+        }
+
+        function stopPlay() {
+            isPlaying = false;
+            document.getElementById("play-btn").innerHTML = `
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                开始动画播放
+            `;
+            clearInterval(playInterval);
+            playInterval = null;
+        }
+
+        function animateNextStep() {
+            if (currentStepIndex >= routeSteps.length) {
+                stopPlay();
+                logConsole("配送轨迹播放结束。");
+                return;
+            }
+            
+            const step = routeSteps[currentStepIndex];
+            const truck = document.getElementById("truck");
+            const activeGroup = document.getElementById("active-routes-group");
+            
+            truck.style.display = "block";
+            
+            // Move truck
+            truck.setAttribute("cx", step.to[0]);
+            truck.setAttribute("cy", step.to[1]);
+            
+            const colors = ["#ff9f43", "#00d2d3", "#54a0ff", "#5f27cd", "#ff6b6b"];
+            const dayColor = colors[step.day % colors.length];
+            
+            if (step.type === 'travel') {
+                // Draw path line segment
+                activeGroup.innerHTML += `
+                    <line x1="${step.from[0]}" y1="${step.from[1]}" 
+                          x2="${step.to[0]}" y2="${step.to[1]}" 
+                          stroke="${dayColor}" stroke-width="1.2" 
+                          stroke-linecap="round" />
+                `;
+                
+                if (step.shop) {
+                    logConsole(`第 ${step.day} 天: 从当前位置开往 [${step.shop.district}区 - ${step.shop.id}号店]`);
+                } else {
+                    logConsole(`第 ${step.day} 天: 配送完成，司机空载开车返回家`);
+                }
+            } else if (step.type === 'service') {
+                // Highlight visited node (enlarged highlight radius)
+                const shopNode = document.getElementById(`shop-node-${step.shop.id}`);
+                if (shopNode) {
+                    shopNode.setAttribute("r", "4.0");
+                    shopNode.setAttribute("stroke", "#ffffff");
+                    shopNode.setAttribute("stroke-width", "1.0");
+                }
+                
+                animatedVisitedShopIds.add(step.shop.id);
+                
+                logConsole(`第 ${step.day} 天: 正在配送 [${step.shop.district}区 - ${step.shop.id}号店]... 耗时 ${step.shop.service_time} 分钟`);
+            }
+            
+            // Calculate approximate elapsed work time for display
+            calculateCurrentStats(step);
+            updateStats(step.day);
+            
+            currentStepIndex++;
+        }
+        
+        function calculateCurrentStats(currentStep) {
+            // Calculate work time dynamically
+            const schedules = simData[activeMode];
+            let elapsed = 0;
+            let stepCounter = 0;
+            
+            for (let s of schedules) {
+                if (activeDay !== 0 && s.day !== activeDay) continue;
+                if (s.day > currentStep.day) break;
+                
+                const shops = s.visited_shops;
+                let prevCoords = simData.depot.coords;
+                
+                for (let sh of shops) {
+                    if (s.day === currentStep.day && stepCounter > currentStepIndex) break;
+                    
+                    // Travel step cost
+                    let dist = Math.sqrt((prevCoords[0]-sh.coords[0])**2 + (prevCoords[1]-sh.coords[1])**2);
+                    elapsed += Math.round(dist * 0.8);
+                    stepCounter++; // travel step
+                    
+                    if (s.day === currentStep.day && stepCounter > currentStepIndex) break;
+                    // Service step cost
+                    elapsed += sh.service_time;
+                    stepCounter++; // service step
+                    
+                    prevCoords = sh.coords;
+                }
+                
+                if (activeMode === "baseline") {
+                    if (s.day === currentStep.day && stepCounter > currentStepIndex) break;
+                    // Return step cost
+                    let dist = Math.sqrt((prevCoords[0]-simData.depot.coords[0])**2 + (prevCoords[1]-simData.depot.coords[1])**2);
+                    elapsed += Math.round(dist * 0.8);
+                    stepCounter++;
+                }
+                
+                if (s.day < currentStep.day) {
+                    elapsed = 0; // reset for next day
+                }
+            }
+            currentDayWorkTime = elapsed;
+        }
+
+        function updateStats(currentDay = 1) {
+            const schedules = simData[activeMode];
+            const totalShops = simData.shops.length;
+            
+            // 1. Visited Shops Count
+            const totalVisits = animatedVisitedShopIds.size;
+            document.getElementById("stat-visits").innerText = `${totalVisits} / ${totalShops}`;
+            
+            // 2. Day count
+            const maxDays = schedules.length;
+            document.getElementById("stat-day").innerText = `${maxDays} 天 / 第 ${isPlaying ? currentDay : (activeDay === 0 ? "全" : activeDay)} 天`;
+            
+            // 3. District switches
+            let activeSchedules = schedules;
+            if (activeDay !== 0) activeSchedules = schedules.filter(s => s.day === activeDay);
+            
+            let switches = 0;
+            activeSchedules.forEach(s => {
+                let prevDist = null;
+                s.visited_shops.forEach(sh => {
+                    // If it is animated, only count switches up to the animated point
+                    if (isPlaying && !animatedVisitedShopIds.has(sh.id)) return;
+                    
+                    if (prevDist && sh.district !== prevDist) {
+                        switches++;
+                    }
+                    prevDist = sh.district;
+                });
+            });
+            document.getElementById("stat-switches").innerText = `${switches} 次`;
+            
+            // 4. Work time
+            let timeStr = "-";
+            if (isPlaying) {
+                timeStr = `${currentDayWorkTime} / 480 分钟`;
+            } else if (activeDay !== 0) {
+                const s = schedules.find(sched => sched.day === activeDay);
+                timeStr = s ? `${s.total_time} / 480 分钟` : "-";
+            }
+            document.getElementById("stat-time").innerText = timeStr;
+            
+            // 5. Mandatory rate
+            const allMandatoryCount = simData.shops.filter(s => s.is_mandatory).length;
+            let visitedMandatoryCount = 0;
+            
+            simData.shops.forEach(s => {
+                if (s.is_mandatory && animatedVisitedShopIds.has(s.id)) {
+                    visitedMandatoryCount++;
+                }
+            });
+            
+            if (!isPlaying) {
+                // Show final static stats
+                let finalMandatoryCount = 0;
+                activeSchedules.forEach(s => {
+                    s.visited_shops.forEach(sh => {
+                        if (sh.is_mandatory) finalMandatoryCount++;
+                    });
+                });
+                document.getElementById("stat-mandatory").innerText = `${finalMandatoryCount} / ${allMandatoryCount}`;
+            } else {
+                document.getElementById("stat-mandatory").innerText = `${visitedMandatoryCount} / ${allMandatoryCount}`;
+            }
+        }
+
+        // Run setup
+        window.onload = init;
+    </script>
+</body>
+</html>

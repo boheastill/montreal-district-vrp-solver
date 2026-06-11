@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_1da348aa1b682f6e7d1b75a303d68c56 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-ant-path@1.1.2/dist/leaflet-ant-path.min.js"></script>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_1da348aa1b682f6e7d1b75a303d68c56" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_1da348aa1b682f6e7d1b75a303d68c56 = L.map(
+                "map_1da348aa1b682f6e7d1b75a303d68c56",
+                {
+                    center: [31.225, 121.50230769230768],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_c4ccfa3ccd868e44f998fc682327762c = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c4ccfa3ccd868e44f998fc682327762c.addTo(map_1da348aa1b682f6e7d1b75a303d68c56);
+        
+    
+            var tile_layer_fb6c4603e11a33eca234b6ed4bb84926 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_fb6c4603e11a33eca234b6ed4bb84926.addTo(map_1da348aa1b682f6e7d1b75a303d68c56);
+        
+    
+            var tile_layer_a56fedb52854b80c2499af09c154db83 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_a56fedb52854b80c2499af09c154db83.addTo(map_1da348aa1b682f6e7d1b75a303d68c56);
+        
+    
+            var feature_group_d00c4296684b00e7c92a47e7039ac907 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_cb5a260f7565f6b2375e2f0457b36bfc = L.circle(
+                [31.225, 121.41923076923077],
+                {"bubblingMouseEvents": true, "color": "#ff4757", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "#ff4757", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7500, "stroke": true, "weight": 1}
+            ).addTo(feature_group_d00c4296684b00e7c92a47e7039ac907);
+        
+    
+            circle_cb5a260f7565f6b2375e2f0457b36bfc.bindTooltip(
+                `<div>
+                     District A Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_d6a12e5f1a3dc0e01da879584a881e89 = L.circle(
+                [31.225, 121.50230769230768],
+                {"bubblingMouseEvents": true, "color": "#2ed573", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "#2ed573", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7500, "stroke": true, "weight": 1}
+            ).addTo(feature_group_d00c4296684b00e7c92a47e7039ac907);
+        
+    
+            circle_d6a12e5f1a3dc0e01da879584a881e89.bindTooltip(
+                `<div>
+                     District B Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_481650d1a0b5849f81f0ab12dc7bceb4 = L.circle(
+                [31.225, 121.58538461538461],
+                {"bubblingMouseEvents": true, "color": "#1e90ff", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "#1e90ff", "fillOpacity": 0.05, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7000, "stroke": true, "weight": 1}
+            ).addTo(feature_group_d00c4296684b00e7c92a47e7039ac907);
+        
+    
+            circle_481650d1a0b5849f81f0ab12dc7bceb4.bindTooltip(
+                `<div>
+                     District C Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_d00c4296684b00e7c92a47e7039ac907.addTo(map_1da348aa1b682f6e7d1b75a303d68c56);
+        
+    
+            var feature_group_4a998790d0f0a11edac35a0f5e6f172d = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_7d3c5a841a0a47f31789c7c3ae45f3e2 = L.circleMarker(
+                [31.21457310191172, 121.429547140101],
+                {"bubblingMouseEvents": true, "color": "#ff4757", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff4757", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_03156553af07621f10c03b6bb8f68dcc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ac8a01d86b946c4883ad706c5d91560c = $(`<div id="html_ac8a01d86b946c4883ad706c5d91560c" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #1</h4>             <b>所属行政区:</b> 片区 A<br>             <b>单次拜访耗时:</b> 20 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.2146, 121.4295         </div>         </div>`)[0];
+                popup_03156553af07621f10c03b6bb8f68dcc.setContent(html_ac8a01d86b946c4883ad706c5d91560c);
+            
+        
+
+        circle_marker_7d3c5a841a0a47f31789c7c3ae45f3e2.bindPopup(popup_03156553af07621f10c03b6bb8f68dcc)
+        ;
+
+        
+    
+    
+            circle_marker_7d3c5a841a0a47f31789c7c3ae45f3e2.bindTooltip(
+                `<div>
+                     Shop 1 (District A)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6a0c98c511a319b300ba12366f28ece2 = L.circleMarker(
+                [31.21452108054467, 121.4163591260526],
+                {"bubblingMouseEvents": true, "color": "#ff4757", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff4757", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_8102fa1714133c92add5e009787850a1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4e86693c00315458f700172b4c2a1d06 = $(`<div id="html_4e86693c00315458f700172b4c2a1d06" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #2</h4>             <b>所属行政区:</b> 片区 A<br>             <b>单次拜访耗时:</b> 20 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.2145, 121.4164         </div>         </div>`)[0];
+                popup_8102fa1714133c92add5e009787850a1.setContent(html_4e86693c00315458f700172b4c2a1d06);
+            
+        
+
+        circle_marker_6a0c98c511a319b300ba12366f28ece2.bindPopup(popup_8102fa1714133c92add5e009787850a1)
+        ;
+
+        
+    
+    
+            circle_marker_6a0c98c511a319b300ba12366f28ece2.bindTooltip(
+                `<div>
+                     Shop 2 (District A)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5f1d48e237892607c3fe36cff728ba49 = L.circleMarker(
+                [31.230444151110238, 121.43268276194516],
+                {"bubblingMouseEvents": true, "color": "#ff4757", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff4757", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_f0ea133a829a87657c2cf378f12a5824 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0e261463e46f2f4e2bebad1fa965a850 = $(`<div id="html_0e261463e46f2f4e2bebad1fa965a850" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #3</h4>             <b>所属行政区:</b> 片区 A<br>             <b>单次拜访耗时:</b> 10 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.2304, 121.4327         </div>         </div>`)[0];
+                popup_f0ea133a829a87657c2cf378f12a5824.setContent(html_0e261463e46f2f4e2bebad1fa965a850);
+            
+        
+
+        circle_marker_5f1d48e237892607c3fe36cff728ba49.bindPopup(popup_f0ea133a829a87657c2cf378f12a5824)
+        ;
+
+        
+    
+    
+            circle_marker_5f1d48e237892607c3fe36cff728ba49.bindTooltip(
+                `<div>
+                     Shop 3 (District A)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3e4c8973f202a94bb1fce9012d1a694a = L.circleMarker(
+                [31.181951194495202, 121.45086292778693],
+                {"bubblingMouseEvents": true, "color": "#2c3e50", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff4757", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2.5}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_1fb0365bae6ae1ff6b6e42a825624c97 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b60bf0cf0e81681de4dceb7599d84f42 = $(`<div id="html_b60bf0cf0e81681de4dceb7599d84f42" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #4</h4>             <b>所属行政区:</b> 片区 A<br>             <b>单次拜访耗时:</b> 20 分钟<br>             <b>客户重要性:</b> <span style='color:#ffa502; font-weight:bold;'>★ VIP强单 (优先)</span><br>             <b>经纬度:</b> 31.1820, 121.4509         </div>         </div>`)[0];
+                popup_1fb0365bae6ae1ff6b6e42a825624c97.setContent(html_b60bf0cf0e81681de4dceb7599d84f42);
+            
+        
+
+        circle_marker_3e4c8973f202a94bb1fce9012d1a694a.bindPopup(popup_1fb0365bae6ae1ff6b6e42a825624c97)
+        ;
+
+        
+    
+    
+            circle_marker_3e4c8973f202a94bb1fce9012d1a694a.bindTooltip(
+                `<div>
+                     Shop 4 (District A) [★ VIP]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b44b7e4a0250a80fe4fc6c39939b2ad3 = L.circleMarker(
+                [31.18618934876846, 121.41436758375573],
+                {"bubblingMouseEvents": true, "color": "#ff4757", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff4757", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_1055f5e55f407082b8ef8e6e852ad97a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b5f4416a5c431aa82b268ea396e0978d = $(`<div id="html_b5f4416a5c431aa82b268ea396e0978d" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #5</h4>             <b>所属行政区:</b> 片区 A<br>             <b>单次拜访耗时:</b> 10 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.1862, 121.4144         </div>         </div>`)[0];
+                popup_1055f5e55f407082b8ef8e6e852ad97a.setContent(html_b5f4416a5c431aa82b268ea396e0978d);
+            
+        
+
+        circle_marker_b44b7e4a0250a80fe4fc6c39939b2ad3.bindPopup(popup_1055f5e55f407082b8ef8e6e852ad97a)
+        ;
+
+        
+    
+    
+            circle_marker_b44b7e4a0250a80fe4fc6c39939b2ad3.bindTooltip(
+                `<div>
+                     Shop 5 (District A)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2d1f71edd91a4b98a99e60851a2266d2 = L.circleMarker(
+                [31.21234853059208, 121.41436792474028],
+                {"bubblingMouseEvents": true, "color": "#2c3e50", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff4757", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2.5}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_be77f3c8edc79dc3fe4035ddb6c18391 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0f4183356bb20f5e8e8f4efeecd77127 = $(`<div id="html_0f4183356bb20f5e8e8f4efeecd77127" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #6</h4>             <b>所属行政区:</b> 片区 A<br>             <b>单次拜访耗时:</b> 10 分钟<br>             <b>客户重要性:</b> <span style='color:#ffa502; font-weight:bold;'>★ VIP强单 (优先)</span><br>             <b>经纬度:</b> 31.2123, 121.4144         </div>         </div>`)[0];
+                popup_be77f3c8edc79dc3fe4035ddb6c18391.setContent(html_0f4183356bb20f5e8e8f4efeecd77127);
+            
+        
+
+        circle_marker_2d1f71edd91a4b98a99e60851a2266d2.bindPopup(popup_be77f3c8edc79dc3fe4035ddb6c18391)
+        ;
+
+        
+    
+    
+            circle_marker_2d1f71edd91a4b98a99e60851a2266d2.bindTooltip(
+                `<div>
+                     Shop 6 (District A) [★ VIP]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7e500b9f9fd9ea2ae0b61ccefd9636cd = L.circleMarker(
+                [31.202211299792477, 121.45202980462976],
+                {"bubblingMouseEvents": true, "color": "#ff4757", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff4757", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_997d817bcdf0bbfac340e9320f6ba864 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5625b783a97c29e361cb713e96e2535f = $(`<div id="html_5625b783a97c29e361cb713e96e2535f" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #7</h4>             <b>所属行政区:</b> 片区 A<br>             <b>单次拜访耗时:</b> 15 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.2022, 121.4520         </div>         </div>`)[0];
+                popup_997d817bcdf0bbfac340e9320f6ba864.setContent(html_5625b783a97c29e361cb713e96e2535f);
+            
+        
+
+        circle_marker_7e500b9f9fd9ea2ae0b61ccefd9636cd.bindPopup(popup_997d817bcdf0bbfac340e9320f6ba864)
+        ;
+
+        
+    
+    
+            circle_marker_7e500b9f9fd9ea2ae0b61ccefd9636cd.bindTooltip(
+                `<div>
+                     Shop 7 (District A)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_113e7a493d2c110cdcd608a9f97ed823 = L.circleMarker(
+                [31.232070564983395, 121.43516979822087],
+                {"bubblingMouseEvents": true, "color": "#ff4757", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff4757", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_2a3ca7c99f864193fb3c18bbd1008337 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_76862cd524d918adfa835b5869cbd423 = $(`<div id="html_76862cd524d918adfa835b5869cbd423" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #8</h4>             <b>所属行政区:</b> 片区 A<br>             <b>单次拜访耗时:</b> 15 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.2321, 121.4352         </div>         </div>`)[0];
+                popup_2a3ca7c99f864193fb3c18bbd1008337.setContent(html_76862cd524d918adfa835b5869cbd423);
+            
+        
+
+        circle_marker_113e7a493d2c110cdcd608a9f97ed823.bindPopup(popup_2a3ca7c99f864193fb3c18bbd1008337)
+        ;
+
+        
+    
+    
+            circle_marker_113e7a493d2c110cdcd608a9f97ed823.bindTooltip(
+                `<div>
+                     Shop 8 (District A)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0e72f63323945d568a122b84079cee74 = L.circleMarker(
+                [31.204569458300774, 121.40948014736904],
+                {"bubblingMouseEvents": true, "color": "#2c3e50", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff4757", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2.5}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_9a62299e7643c56a6286377ffefad4f4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2d86998b4d4366d74c75196ddca28480 = $(`<div id="html_2d86998b4d4366d74c75196ddca28480" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #9</h4>             <b>所属行政区:</b> 片区 A<br>             <b>单次拜访耗时:</b> 20 分钟<br>             <b>客户重要性:</b> <span style='color:#ffa502; font-weight:bold;'>★ VIP强单 (优先)</span><br>             <b>经纬度:</b> 31.2046, 121.4095         </div>         </div>`)[0];
+                popup_9a62299e7643c56a6286377ffefad4f4.setContent(html_2d86998b4d4366d74c75196ddca28480);
+            
+        
+
+        circle_marker_0e72f63323945d568a122b84079cee74.bindPopup(popup_9a62299e7643c56a6286377ffefad4f4)
+        ;
+
+        
+    
+    
+            circle_marker_0e72f63323945d568a122b84079cee74.bindTooltip(
+                `<div>
+                     Shop 9 (District A) [★ VIP]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2574b306a035c9285fe1fc3dbf750083 = L.circleMarker(
+                [31.193223166719957, 121.43049932398216],
+                {"bubblingMouseEvents": true, "color": "#ff4757", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff4757", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_8d6e219fa521176aadfba8ee08903e1a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_03d20dea99665272b15911bfb540ff35 = $(`<div id="html_03d20dea99665272b15911bfb540ff35" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #ff4757; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #10</h4>             <b>所属行政区:</b> 片区 A<br>             <b>单次拜访耗时:</b> 10 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.1932, 121.4305         </div>         </div>`)[0];
+                popup_8d6e219fa521176aadfba8ee08903e1a.setContent(html_03d20dea99665272b15911bfb540ff35);
+            
+        
+
+        circle_marker_2574b306a035c9285fe1fc3dbf750083.bindPopup(popup_8d6e219fa521176aadfba8ee08903e1a)
+        ;
+
+        
+    
+    
+            circle_marker_2574b306a035c9285fe1fc3dbf750083.bindTooltip(
+                `<div>
+                     Shop 10 (District A)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f824c58dab24c73b3d8132a0346853f8 = L.circleMarker(
+                [31.241781839691075, 121.49466106506439],
+                {"bubblingMouseEvents": true, "color": "#2c3e50", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ed573", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2.5}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_f9ec9417f01c92d0cd7bc37e73ec1bf3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0cb91c6296e656fa6fb5351128846c0c = $(`<div id="html_0cb91c6296e656fa6fb5351128846c0c" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #11</h4>             <b>所属行政区:</b> 片区 B<br>             <b>单次拜访耗时:</b> 10 分钟<br>             <b>客户重要性:</b> <span style='color:#ffa502; font-weight:bold;'>★ VIP强单 (优先)</span><br>             <b>经纬度:</b> 31.2418, 121.4947         </div>         </div>`)[0];
+                popup_f9ec9417f01c92d0cd7bc37e73ec1bf3.setContent(html_0cb91c6296e656fa6fb5351128846c0c);
+            
+        
+
+        circle_marker_f824c58dab24c73b3d8132a0346853f8.bindPopup(popup_f9ec9417f01c92d0cd7bc37e73ec1bf3)
+        ;
+
+        
+    
+    
+            circle_marker_f824c58dab24c73b3d8132a0346853f8.bindTooltip(
+                `<div>
+                     Shop 11 (District B) [★ VIP]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2e5b6167ee39ed8b9f4bcb6ace83d35b = L.circleMarker(
+                [31.183676877115357, 121.51010788085668],
+                {"bubblingMouseEvents": true, "color": "#2ed573", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ed573", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_6685c737a162c68346356e7ee21dbd2d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_72aae7219e28ca5635c15edaf2209627 = $(`<div id="html_72aae7219e28ca5635c15edaf2209627" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #12</h4>             <b>所属行政区:</b> 片区 B<br>             <b>单次拜访耗时:</b> 10 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.1837, 121.5101         </div>         </div>`)[0];
+                popup_6685c737a162c68346356e7ee21dbd2d.setContent(html_72aae7219e28ca5635c15edaf2209627);
+            
+        
+
+        circle_marker_2e5b6167ee39ed8b9f4bcb6ace83d35b.bindPopup(popup_6685c737a162c68346356e7ee21dbd2d)
+        ;
+
+        
+    
+    
+            circle_marker_2e5b6167ee39ed8b9f4bcb6ace83d35b.bindTooltip(
+                `<div>
+                     Shop 12 (District B)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6040ca9dcdd7400ffc39e12320f7f9e8 = L.circleMarker(
+                [31.23770044536749, 121.47752671369523],
+                {"bubblingMouseEvents": true, "color": "#2c3e50", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ed573", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2.5}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_947388a86bde7e43197883908b68e459 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_92c14d61aa9bba694edf26c8c97b13fd = $(`<div id="html_92c14d61aa9bba694edf26c8c97b13fd" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #13</h4>             <b>所属行政区:</b> 片区 B<br>             <b>单次拜访耗时:</b> 20 分钟<br>             <b>客户重要性:</b> <span style='color:#ffa502; font-weight:bold;'>★ VIP强单 (优先)</span><br>             <b>经纬度:</b> 31.2377, 121.4775         </div>         </div>`)[0];
+                popup_947388a86bde7e43197883908b68e459.setContent(html_92c14d61aa9bba694edf26c8c97b13fd);
+            
+        
+
+        circle_marker_6040ca9dcdd7400ffc39e12320f7f9e8.bindPopup(popup_947388a86bde7e43197883908b68e459)
+        ;
+
+        
+    
+    
+            circle_marker_6040ca9dcdd7400ffc39e12320f7f9e8.bindTooltip(
+                `<div>
+                     Shop 13 (District B) [★ VIP]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b043e3146a0687e775afaf17df96c0d7 = L.circleMarker(
+                [31.225573765031832, 121.49381199896419],
+                {"bubblingMouseEvents": true, "color": "#2ed573", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ed573", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_4370af8c06b493b5e6d675527b320db2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dbad2a1797b148ae8510b091759c187d = $(`<div id="html_dbad2a1797b148ae8510b091759c187d" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #14</h4>             <b>所属行政区:</b> 片区 B<br>             <b>单次拜访耗时:</b> 10 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.2256, 121.4938         </div>         </div>`)[0];
+                popup_4370af8c06b493b5e6d675527b320db2.setContent(html_dbad2a1797b148ae8510b091759c187d);
+            
+        
+
+        circle_marker_b043e3146a0687e775afaf17df96c0d7.bindPopup(popup_4370af8c06b493b5e6d675527b320db2)
+        ;
+
+        
+    
+    
+            circle_marker_b043e3146a0687e775afaf17df96c0d7.bindTooltip(
+                `<div>
+                     Shop 14 (District B)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_360cc9bf9e6d8644b74c4f4deec5fdcf = L.circleMarker(
+                [31.23564684811285, 121.49302921560286],
+                {"bubblingMouseEvents": true, "color": "#2ed573", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ed573", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_17e5f22e54005b952601825abcfffd0c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7f5f129bd4180c4f1976e70b515fb27e = $(`<div id="html_7f5f129bd4180c4f1976e70b515fb27e" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #15</h4>             <b>所属行政区:</b> 片区 B<br>             <b>单次拜访耗时:</b> 20 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.2356, 121.4930         </div>         </div>`)[0];
+                popup_17e5f22e54005b952601825abcfffd0c.setContent(html_7f5f129bd4180c4f1976e70b515fb27e);
+            
+        
+
+        circle_marker_360cc9bf9e6d8644b74c4f4deec5fdcf.bindPopup(popup_17e5f22e54005b952601825abcfffd0c)
+        ;
+
+        
+    
+    
+            circle_marker_360cc9bf9e6d8644b74c4f4deec5fdcf.bindTooltip(
+                `<div>
+                     Shop 15 (District B)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5c4e506a065717a49808acbb4088752c = L.circleMarker(
+                [31.239831788464652, 121.53396501852852],
+                {"bubblingMouseEvents": true, "color": "#2ed573", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ed573", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_5eef47d364d11416095b362d9e8274a3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6eb838285190c5f5bb212c05d396a330 = $(`<div id="html_6eb838285190c5f5bb212c05d396a330" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #16</h4>             <b>所属行政区:</b> 片区 B<br>             <b>单次拜访耗时:</b> 10 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.2398, 121.5340         </div>         </div>`)[0];
+                popup_5eef47d364d11416095b362d9e8274a3.setContent(html_6eb838285190c5f5bb212c05d396a330);
+            
+        
+
+        circle_marker_5c4e506a065717a49808acbb4088752c.bindPopup(popup_5eef47d364d11416095b362d9e8274a3)
+        ;
+
+        
+    
+    
+            circle_marker_5c4e506a065717a49808acbb4088752c.bindTooltip(
+                `<div>
+                     Shop 16 (District B)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d29072d2fa8bec054f42b2c5e75637b0 = L.circleMarker(
+                [31.27766679251732, 121.50901614963577],
+                {"bubblingMouseEvents": true, "color": "#2ed573", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ed573", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_07272819c3468f25b31f0c45805ac883 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_356c627c6e3da1a748c684b031c30d18 = $(`<div id="html_356c627c6e3da1a748c684b031c30d18" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #17</h4>             <b>所属行政区:</b> 片区 B<br>             <b>单次拜访耗时:</b> 15 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.2777, 121.5090         </div>         </div>`)[0];
+                popup_07272819c3468f25b31f0c45805ac883.setContent(html_356c627c6e3da1a748c684b031c30d18);
+            
+        
+
+        circle_marker_d29072d2fa8bec054f42b2c5e75637b0.bindPopup(popup_07272819c3468f25b31f0c45805ac883)
+        ;
+
+        
+    
+    
+            circle_marker_d29072d2fa8bec054f42b2c5e75637b0.bindTooltip(
+                `<div>
+                     Shop 17 (District B)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_abb0f9b81b514652ac0a24fa166e7012 = L.circleMarker(
+                [31.24909716670789, 121.47336749430495],
+                {"bubblingMouseEvents": true, "color": "#2c3e50", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ed573", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2.5}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_0b83ae76313fcf9f20564ecd07cd4fb2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d7959253cfdd7ceb52bd4475f067b748 = $(`<div id="html_d7959253cfdd7ceb52bd4475f067b748" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #18</h4>             <b>所属行政区:</b> 片区 B<br>             <b>单次拜访耗时:</b> 20 分钟<br>             <b>客户重要性:</b> <span style='color:#ffa502; font-weight:bold;'>★ VIP强单 (优先)</span><br>             <b>经纬度:</b> 31.2491, 121.4734         </div>         </div>`)[0];
+                popup_0b83ae76313fcf9f20564ecd07cd4fb2.setContent(html_d7959253cfdd7ceb52bd4475f067b748);
+            
+        
+
+        circle_marker_abb0f9b81b514652ac0a24fa166e7012.bindPopup(popup_0b83ae76313fcf9f20564ecd07cd4fb2)
+        ;
+
+        
+    
+    
+            circle_marker_abb0f9b81b514652ac0a24fa166e7012.bindTooltip(
+                `<div>
+                     Shop 18 (District B) [★ VIP]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b414d047d40e3ec5b7a3becb8a256a43 = L.circleMarker(
+                [31.22716937077818, 121.45706536564289],
+                {"bubblingMouseEvents": true, "color": "#2ed573", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ed573", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_2f4f57f06e44f08625f3feb8a0dacbeb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bef1aa2629b57e191808e666ea7e0d4a = $(`<div id="html_bef1aa2629b57e191808e666ea7e0d4a" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #19</h4>             <b>所属行政区:</b> 片区 B<br>             <b>单次拜访耗时:</b> 15 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.2272, 121.4571         </div>         </div>`)[0];
+                popup_2f4f57f06e44f08625f3feb8a0dacbeb.setContent(html_bef1aa2629b57e191808e666ea7e0d4a);
+            
+        
+
+        circle_marker_b414d047d40e3ec5b7a3becb8a256a43.bindPopup(popup_2f4f57f06e44f08625f3feb8a0dacbeb)
+        ;
+
+        
+    
+    
+            circle_marker_b414d047d40e3ec5b7a3becb8a256a43.bindTooltip(
+                `<div>
+                     Shop 19 (District B)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_087d79fb656205eb71c600e9bac25d81 = L.circleMarker(
+                [31.23442979737595, 121.48062676690589],
+                {"bubblingMouseEvents": true, "color": "#2c3e50", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ed573", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2.5}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_b7d7613139e1303fb552bbf44fbfe2d7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0f4c5f1d51571267b4e22a27d91f3cb5 = $(`<div id="html_0f4c5f1d51571267b4e22a27d91f3cb5" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #20</h4>             <b>所属行政区:</b> 片区 B<br>             <b>单次拜访耗时:</b> 20 分钟<br>             <b>客户重要性:</b> <span style='color:#ffa502; font-weight:bold;'>★ VIP强单 (优先)</span><br>             <b>经纬度:</b> 31.2344, 121.4806         </div>         </div>`)[0];
+                popup_b7d7613139e1303fb552bbf44fbfe2d7.setContent(html_0f4c5f1d51571267b4e22a27d91f3cb5);
+            
+        
+
+        circle_marker_087d79fb656205eb71c600e9bac25d81.bindPopup(popup_b7d7613139e1303fb552bbf44fbfe2d7)
+        ;
+
+        
+    
+    
+            circle_marker_087d79fb656205eb71c600e9bac25d81.bindTooltip(
+                `<div>
+                     Shop 20 (District B) [★ VIP]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a3735449d63b489108b9a1299374b6d8 = L.circleMarker(
+                [31.20355687474263, 121.50589440775092],
+                {"bubblingMouseEvents": true, "color": "#2ed573", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ed573", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_991280b3ba1fafeb61191e0065a9ef9f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5bb9d758beeb0d115f6a60573f0c9276 = $(`<div id="html_5bb9d758beeb0d115f6a60573f0c9276" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #21</h4>             <b>所属行政区:</b> 片区 B<br>             <b>单次拜访耗时:</b> 10 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.2036, 121.5059         </div>         </div>`)[0];
+                popup_991280b3ba1fafeb61191e0065a9ef9f.setContent(html_5bb9d758beeb0d115f6a60573f0c9276);
+            
+        
+
+        circle_marker_a3735449d63b489108b9a1299374b6d8.bindPopup(popup_991280b3ba1fafeb61191e0065a9ef9f)
+        ;
+
+        
+    
+    
+            circle_marker_a3735449d63b489108b9a1299374b6d8.bindTooltip(
+                `<div>
+                     Shop 21 (District B)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6980dd6b17695fad66f7afd82ef2f141 = L.circleMarker(
+                [31.20142291144191, 121.5090410513261],
+                {"bubblingMouseEvents": true, "color": "#2ed573", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ed573", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_93eac6ce03a1fdf4d0babfd4072590a9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6df46a3f01635d4b72ee7643571774db = $(`<div id="html_6df46a3f01635d4b72ee7643571774db" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #2ed573; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #22</h4>             <b>所属行政区:</b> 片区 B<br>             <b>单次拜访耗时:</b> 15 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.2014, 121.5090         </div>         </div>`)[0];
+                popup_93eac6ce03a1fdf4d0babfd4072590a9.setContent(html_6df46a3f01635d4b72ee7643571774db);
+            
+        
+
+        circle_marker_6980dd6b17695fad66f7afd82ef2f141.bindPopup(popup_93eac6ce03a1fdf4d0babfd4072590a9)
+        ;
+
+        
+    
+    
+            circle_marker_6980dd6b17695fad66f7afd82ef2f141.bindTooltip(
+                `<div>
+                     Shop 22 (District B)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5ef508556fd938a4f64586a3c78aad2f = L.circleMarker(
+                [31.166055735157983, 121.5838890205518],
+                {"bubblingMouseEvents": true, "color": "#1e90ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1e90ff", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_c90c5c296a62993000677f50884c5d3c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b185b9dbcc046d17d1d80e4c67cd07be = $(`<div id="html_b185b9dbcc046d17d1d80e4c67cd07be" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #1e90ff; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #23</h4>             <b>所属行政区:</b> 片区 C<br>             <b>单次拜访耗时:</b> 20 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.1661, 121.5839         </div>         </div>`)[0];
+                popup_c90c5c296a62993000677f50884c5d3c.setContent(html_b185b9dbcc046d17d1d80e4c67cd07be);
+            
+        
+
+        circle_marker_5ef508556fd938a4f64586a3c78aad2f.bindPopup(popup_c90c5c296a62993000677f50884c5d3c)
+        ;
+
+        
+    
+    
+            circle_marker_5ef508556fd938a4f64586a3c78aad2f.bindTooltip(
+                `<div>
+                     Shop 23 (District C)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f68e00e3b3ebe17ae85d30176cd06627 = L.circleMarker(
+                [31.243492806348446, 121.60622722172545],
+                {"bubblingMouseEvents": true, "color": "#1e90ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1e90ff", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_41b6c887690492ba7b848a1c5a107609 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_404e517d6ed04402f8aa8646854283f0 = $(`<div id="html_404e517d6ed04402f8aa8646854283f0" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #1e90ff; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #24</h4>             <b>所属行政区:</b> 片区 C<br>             <b>单次拜访耗时:</b> 10 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.2435, 121.6062         </div>         </div>`)[0];
+                popup_41b6c887690492ba7b848a1c5a107609.setContent(html_404e517d6ed04402f8aa8646854283f0);
+            
+        
+
+        circle_marker_f68e00e3b3ebe17ae85d30176cd06627.bindPopup(popup_41b6c887690492ba7b848a1c5a107609)
+        ;
+
+        
+    
+    
+            circle_marker_f68e00e3b3ebe17ae85d30176cd06627.bindTooltip(
+                `<div>
+                     Shop 24 (District C)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_25e2a8573f25ebe90a477792fac13e8a = L.circleMarker(
+                [31.22695855903536, 121.5928955174433],
+                {"bubblingMouseEvents": true, "color": "#2c3e50", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1e90ff", "fillOpacity": 0.95, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2.5}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_7c58ef581b2a00a5095708415d9ff43d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6bdbb66f966a83bfc4c56f4f1bf8b158 = $(`<div id="html_6bdbb66f966a83bfc4c56f4f1bf8b158" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #1e90ff; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #25</h4>             <b>所属行政区:</b> 片区 C<br>             <b>单次拜访耗时:</b> 20 分钟<br>             <b>客户重要性:</b> <span style='color:#ffa502; font-weight:bold;'>★ VIP强单 (优先)</span><br>             <b>经纬度:</b> 31.2270, 121.5929         </div>         </div>`)[0];
+                popup_7c58ef581b2a00a5095708415d9ff43d.setContent(html_6bdbb66f966a83bfc4c56f4f1bf8b158);
+            
+        
+
+        circle_marker_25e2a8573f25ebe90a477792fac13e8a.bindPopup(popup_7c58ef581b2a00a5095708415d9ff43d)
+        ;
+
+        
+    
+    
+            circle_marker_25e2a8573f25ebe90a477792fac13e8a.bindTooltip(
+                `<div>
+                     Shop 25 (District C) [★ VIP]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4a58805f8a4c11088869fa2ca8246c50 = L.circleMarker(
+                [31.218272334614518, 121.57198597432743],
+                {"bubblingMouseEvents": true, "color": "#1e90ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1e90ff", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_0252d91a609e9b17792cf539de8ee104 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_03932683643b3644894a852842232fa4 = $(`<div id="html_03932683643b3644894a852842232fa4" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #1e90ff; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #26</h4>             <b>所属行政区:</b> 片区 C<br>             <b>单次拜访耗时:</b> 15 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.2183, 121.5720         </div>         </div>`)[0];
+                popup_0252d91a609e9b17792cf539de8ee104.setContent(html_03932683643b3644894a852842232fa4);
+            
+        
+
+        circle_marker_4a58805f8a4c11088869fa2ca8246c50.bindPopup(popup_0252d91a609e9b17792cf539de8ee104)
+        ;
+
+        
+    
+    
+            circle_marker_4a58805f8a4c11088869fa2ca8246c50.bindTooltip(
+                `<div>
+                     Shop 26 (District C)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_29062c4c692dd96f0c4d1015a7631359 = L.circleMarker(
+                [31.22706461747205, 121.5928905241144],
+                {"bubblingMouseEvents": true, "color": "#1e90ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1e90ff", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_559618d050450fd4fa717a533f4d2494 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a83c9763235a1afe4fb8717098203d70 = $(`<div id="html_a83c9763235a1afe4fb8717098203d70" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #1e90ff; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #27</h4>             <b>所属行政区:</b> 片区 C<br>             <b>单次拜访耗时:</b> 15 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.2271, 121.5929         </div>         </div>`)[0];
+                popup_559618d050450fd4fa717a533f4d2494.setContent(html_a83c9763235a1afe4fb8717098203d70);
+            
+        
+
+        circle_marker_29062c4c692dd96f0c4d1015a7631359.bindPopup(popup_559618d050450fd4fa717a533f4d2494)
+        ;
+
+        
+    
+    
+            circle_marker_29062c4c692dd96f0c4d1015a7631359.bindTooltip(
+                `<div>
+                     Shop 27 (District C)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a96dbc59602b3c079b180dc9dc9fc198 = L.circleMarker(
+                [31.180279699421483, 121.61732845176506],
+                {"bubblingMouseEvents": true, "color": "#1e90ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1e90ff", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_9ddd31f0d0eb089ddb76e01205704d6a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_358c1cf14a602a46df5cd7da11a9024f = $(`<div id="html_358c1cf14a602a46df5cd7da11a9024f" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #1e90ff; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #28</h4>             <b>所属行政区:</b> 片区 C<br>             <b>单次拜访耗时:</b> 15 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.1803, 121.6173         </div>         </div>`)[0];
+                popup_9ddd31f0d0eb089ddb76e01205704d6a.setContent(html_358c1cf14a602a46df5cd7da11a9024f);
+            
+        
+
+        circle_marker_a96dbc59602b3c079b180dc9dc9fc198.bindPopup(popup_9ddd31f0d0eb089ddb76e01205704d6a)
+        ;
+
+        
+    
+    
+            circle_marker_a96dbc59602b3c079b180dc9dc9fc198.bindTooltip(
+                `<div>
+                     Shop 28 (District C)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ba76772392b3fa9a89f7a7dc9155048b = L.circleMarker(
+                [31.220057382523656, 121.58464053611078],
+                {"bubblingMouseEvents": true, "color": "#1e90ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1e90ff", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_c08dc342780bde7d4309b4221a4461af = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3d2463dfbc699b4c6cfee40e9789099e = $(`<div id="html_3d2463dfbc699b4c6cfee40e9789099e" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #1e90ff; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #29</h4>             <b>所属行政区:</b> 片区 C<br>             <b>单次拜访耗时:</b> 15 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.2201, 121.5846         </div>         </div>`)[0];
+                popup_c08dc342780bde7d4309b4221a4461af.setContent(html_3d2463dfbc699b4c6cfee40e9789099e);
+            
+        
+
+        circle_marker_ba76772392b3fa9a89f7a7dc9155048b.bindPopup(popup_c08dc342780bde7d4309b4221a4461af)
+        ;
+
+        
+    
+    
+            circle_marker_ba76772392b3fa9a89f7a7dc9155048b.bindTooltip(
+                `<div>
+                     Shop 29 (District C)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_026fd220685cd0e79adb1be9f35313ca = L.circleMarker(
+                [31.233035032859014, 121.61788106054382],
+                {"bubblingMouseEvents": true, "color": "#1e90ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1e90ff", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1.2}
+            ).addTo(feature_group_4a998790d0f0a11edac35a0f5e6f172d);
+        
+    
+        var popup_14367c3ce8a86d8bfd364bc994a4aa97 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5ecfb9db7623093635c0ec077f1dbdc4 = $(`<div id="html_5ecfb9db7623093635c0ec077f1dbdc4" style="width: 100.0%; height: 100.0%;">         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; width: 190px; line-height: 1.5;">             <h4 style="margin: 0 0 8px; color: #1e90ff; border-bottom: 1px solid #eee; padding-bottom: 4px;">门店 #30</h4>             <b>所属行政区:</b> 片区 C<br>             <b>单次拜访耗时:</b> 15 分钟<br>             <b>客户重要性:</b> 普通门店<br>             <b>经纬度:</b> 31.2330, 121.6179         </div>         </div>`)[0];
+                popup_14367c3ce8a86d8bfd364bc994a4aa97.setContent(html_5ecfb9db7623093635c0ec077f1dbdc4);
+            
+        
+
+        circle_marker_026fd220685cd0e79adb1be9f35313ca.bindPopup(popup_14367c3ce8a86d8bfd364bc994a4aa97)
+        ;
+
+        
+    
+    
+            circle_marker_026fd220685cd0e79adb1be9f35313ca.bindTooltip(
+                `<div>
+                     Shop 30 (District C)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_4a998790d0f0a11edac35a0f5e6f172d.addTo(map_1da348aa1b682f6e7d1b75a303d68c56);
+        
+    
+            var marker_d9541e6af91aedfcfb0d385316ce06e1 = L.marker(
+                [31.135, 121.37307692307692],
+                {
+}
+            ).addTo(map_1da348aa1b682f6e7d1b75a303d68c56);
+        
+    
+            var icon_86b0537fa9f9cb40b657c0978880ccd6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d25e7aaeba0e6fef47aec3c95467f2e6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cf08cb9ca097c9a5352761018f7f31a8 = $(`<div id="html_cf08cb9ca097c9a5352761018f7f31a8" style="width: 100.0%; height: 100.0%;"><b>司机起点 (家)</b><br>朝九晚五打卡出发点</div>`)[0];
+                popup_d25e7aaeba0e6fef47aec3c95467f2e6.setContent(html_cf08cb9ca097c9a5352761018f7f31a8);
+            
+        
+
+        marker_d9541e6af91aedfcfb0d385316ce06e1.bindPopup(popup_d25e7aaeba0e6fef47aec3c95467f2e6)
+        ;
+
+        
+    
+    
+            marker_d9541e6af91aedfcfb0d385316ce06e1.bindTooltip(
+                `<div>
+                     Driver's Home Depot (司机之家)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d9541e6af91aedfcfb0d385316ce06e1.setIcon(icon_86b0537fa9f9cb40b657c0978880ccd6);
+            
+    
+            var feature_group_950ed367a55a1d02d5769f68f32ef2a0 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_8949bed89aafe146be898392026c5947 = L.polyline.antPath(
+              [[31.135, 121.37307692307692], [31.18618934876846, 121.41436758375573], [31.204569458300774, 121.40948014736904], [31.21234853059208, 121.41436792474028], [31.193223166719957, 121.43049932398216], [31.181951194495202, 121.45086292778693], [31.202211299792477, 121.45202980462976], [31.232070564983395, 121.43516979822087], [31.230444151110238, 121.43268276194516], [31.22716937077818, 121.45706536564289], [31.24909716670789, 121.47336749430495], [31.23770044536749, 121.47752671369523], [31.23442979737595, 121.48062676690589], [31.23564684811285, 121.49302921560286], [31.241781839691075, 121.49466106506439], [31.225573765031832, 121.49381199896419], [31.20355687474263, 121.50589440775092], [31.20142291144191, 121.5090410513261], [31.183676877115357, 121.51010788085668], [31.239831788464652, 121.53396501852852], [31.218272334614518, 121.57198597432743], [31.220057382523656, 121.58464053611078], [31.22706461747205, 121.5928905241144], [31.22695855903536, 121.5928955174433], [31.243492806348446, 121.60622722172545], [31.233035032859014, 121.61788106054382], [31.180279699421483, 121.61732845176506]],
+              {
+  "stroke": true,
+  "color": "#2c3e50",
+  "weight": 4.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#2c3e50",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#2ed573",
+}
+        ).addTo(feature_group_950ed367a55a1d02d5769f68f32ef2a0);
+        
+    
+            ant_path_8949bed89aafe146be898392026c5947.bindTooltip(
+                `<div>
+                     Optimized Day 1 (District Contiguity)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_950ed367a55a1d02d5769f68f32ef2a0.addTo(map_1da348aa1b682f6e7d1b75a303d68c56);
+        
+    
+            var feature_group_023f6267d8153027d4f2f2d57aac7c83 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_19fcd14cafa67de5639dacb82cde45c0 = L.polyline.antPath(
+              [[31.135, 121.37307692307692], [31.166055735157983, 121.5838890205518], [31.27766679251732, 121.50901614963577], [31.21457310191172, 121.429547140101], [31.21452108054467, 121.4163591260526]],
+              {
+  "stroke": true,
+  "color": "#2c3e50",
+  "weight": 4.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#2c3e50",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#ffa502",
+}
+        ).addTo(feature_group_023f6267d8153027d4f2f2d57aac7c83);
+        
+    
+            ant_path_19fcd14cafa67de5639dacb82cde45c0.bindTooltip(
+                `<div>
+                     Optimized Day 2 (District Carryover)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_9869952f342b949ad41efe47eb0951a5 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_88a0a7e9b98733e36e8f43a67a33d5de = L.polyline.antPath(
+              [[31.135, 121.37307692307692], [31.204569458300774, 121.40948014736904], [31.21234853059208, 121.41436792474028], [31.21452108054467, 121.4163591260526], [31.232070564983395, 121.43516979822087], [31.230444151110238, 121.43268276194516], [31.22716937077818, 121.45706536564289], [31.23442979737595, 121.48062676690589], [31.23770044536749, 121.47752671369523], [31.24909716670789, 121.47336749430495], [31.241781839691075, 121.49466106506439], [31.23564684811285, 121.49302921560286], [31.225573765031832, 121.49381199896419], [31.239831788464652, 121.53396501852852], [31.243492806348446, 121.60622722172545], [31.22695855903536, 121.5928955174433], [31.22706461747205, 121.5928905241144], [31.220057382523656, 121.58464053611078], [31.218272334614518, 121.57198597432743], [31.183676877115357, 121.51010788085668], [31.20142291144191, 121.5090410513261], [31.20355687474263, 121.50589440775092], [31.202211299792477, 121.45202980462976], [31.181951194495202, 121.45086292778693], [31.193223166719957, 121.43049932398216], [31.18618934876846, 121.41436758375573], [31.135, 121.37307692307692]],
+              {
+  "stroke": true,
+  "color": "#ff4757",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#ff4757",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#ffffff",
+}
+        ).addTo(feature_group_9869952f342b949ad41efe47eb0951a5);
+        
+    
+            ant_path_88a0a7e9b98733e36e8f43a67a33d5de.bindTooltip(
+                `<div>
+                     Baseline Day 1 (Backtracking & Commute)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_f705e7df4d2b4213d9959230a8c858bc = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_ca653fe7f148a43e1960f298560c1397 = L.polyline.antPath(
+              [[31.135, 121.37307692307692], [31.21457310191172, 121.429547140101], [31.27766679251732, 121.50901614963577], [31.233035032859014, 121.61788106054382], [31.180279699421483, 121.61732845176506], [31.166055735157983, 121.5838890205518], [31.135, 121.37307692307692]],
+              {
+  "stroke": true,
+  "color": "#d211e2",
+  "weight": 3.5,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#d211e2",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1000,
+  "pulseColor": "#ffffff",
+}
+        ).addTo(feature_group_f705e7df4d2b4213d9959230a8c858bc);
+        
+    
+            ant_path_ca653fe7f148a43e1960f298560c1397.bindTooltip(
+                `<div>
+                     Baseline Day 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var layer_control_f87b7fce046701d23cb3637fc89283e9_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_c4ccfa3ccd868e44f998fc682327762c,
+                    "Sleek Dark Mode (\u63a8\u8350)" : tile_layer_fb6c4603e11a33eca234b6ed4bb84926,
+                    "Standard Street Map" : tile_layer_a56fedb52854b80c2499af09c154db83,
+                },
+                overlays :  {
+                    "\u7247\u533a\u670d\u52a1\u8303\u56f4 (District Boundaries)" : feature_group_d00c4296684b00e7c92a47e7039ac907,
+                    "\u62dc\u8bbf\u95e8\u5e97\u4f4d\u7f6e (All Shops)" : feature_group_4a998790d0f0a11edac35a0f5e6f172d,
+                    "\u4f18\u5316\u6392\u7ebf: \u7b2c 1 \u5929 (\u7247\u533a\u5305\u5e72)" : feature_group_950ed367a55a1d02d5769f68f32ef2a0,
+                    "\u4f18\u5316\u6392\u7ebf: \u7b2c 2 \u5929 (\u63a5\u529b\u6536\u5c3e)" : feature_group_023f6267d8153027d4f2f2d57aac7c83,
+                    "\u539f\u7cfb\u7edf\u6392\u7ebf: \u7b2c 1 \u5929 (\u8de8\u533a\u6298\u8fd4)" : feature_group_9869952f342b949ad41efe47eb0951a5,
+                    "\u539f\u7cfb\u7edf\u6392\u7ebf: \u7b2c 2 \u5929" : feature_group_f705e7df4d2b4213d9959230a8c858bc,
+                },
+            };
+            let layer_control_f87b7fce046701d23cb3637fc89283e9 = L.control.layers(
+                layer_control_f87b7fce046701d23cb3637fc89283e9_layers.base_layers,
+                layer_control_f87b7fce046701d23cb3637fc89283e9_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_1da348aa1b682f6e7d1b75a303d68c56);
+
+        
+</script>
+</html>
