@@ -17,6 +17,10 @@ It is designed to solve a common real-world routing problem: **eliminating chaot
 |---|---|
 | ![Baseline route](baseline_route.png) | ![Optimized route](optimized_route.png) |
 
+**🗺️ Live interactive demos (no install needed):**
+- [Interactive route map — Montreal](https://boheastill.github.io/montreal-district-vrp-solver/vrp_map_montreal.html) — toggleable layers, direction-animated routes
+- [Route animator walkthrough](https://boheastill.github.io/montreal-district-vrp-solver/route_animator.html)
+
 Full write-up with day-by-day maps: [`Montreal_VRP_Routing_Optimization_Report.pdf`](Montreal_VRP_Routing_Optimization_Report.pdf)
 
 ---
@@ -99,3 +103,7 @@ def distance_callback(from_index, to_index):
 For nodes $i, j$ in different districts, we limit the number of active transitions across district boundaries:
 $$NextVar(i) = j \implies \text{Active Transition}$$
 By keeping the count of cross-district transitions $\le 1$ per day, we lock the driver inside the district until all its locations are cleared.
+
+---
+
+*Built by [Bohea Still](https://boheastill.com/?utm_source=github&utm_campaign=vrp) — independent developer taking on automation, AI-pipeline and hardware↔software integration projects. [Case studies →](https://boheastill.com/?utm_source=github&utm_campaign=vrp)*
