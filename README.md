@@ -4,6 +4,21 @@ This repository contains a modular Python implementation of a Vehicle Routing Pr
 
 It is designed to solve a common real-world routing problem: **eliminating chaotic, backtracking routes caused by standard shortest-path algorithms and commute home loops.** Instead, it enforces sequential neighborhood sweeps (contiguity) and ignores the return-to-depot commute.
 
+## 📈 Results (baseline vs. optimized, same 30 stops / 2 days)
+
+| Metric | Baseline | Optimized | Δ |
+|---|---|---|---|
+| Total mileage | 218 km | **175 km** | **−20%** |
+| District switches | 6 | **4** | −33% |
+| Stops delivered | 30 | 30 | = |
+| Mandatory (VIP) stops honored | 8/8 | 8/8 | = |
+
+| Baseline | Optimized |
+|---|---|
+| ![Baseline route](baseline_route.png) | ![Optimized route](optimized_route.png) |
+
+Full write-up with day-by-day maps: [`Montreal_VRP_Routing_Optimization_Report.pdf`](Montreal_VRP_Routing_Optimization_Report.pdf)
+
 ---
 
 ## 🚀 Key Features
