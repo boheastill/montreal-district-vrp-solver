@@ -106,4 +106,4 @@ By keeping the count of cross-district transitions $\le 1$ per day, we lock the 
 
 ---
 
-*Built by [Bohea Still](https://boheastill.com/?utm_source=github&utm_campaign=vrp) — independent developer taking on automation, AI-pipeline and hardware↔software integration projects. [Case studies →](https://boheastill.com/?utm_source=github&utm_campaign=vrp)*
+*Built by [Bohea Still](https://boheastill.com/?r=gh-vrp) — independent developer taking on automation, AI-pipeline and hardware↔software integration projects. [Case studies →](https://boheastill.com/?r=gh-vrp)*
