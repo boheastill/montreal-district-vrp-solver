@@ -25,6 +25,19 @@ Full write-up with day-by-day maps: [`Montreal_VRP_Routing_Optimization_Report.p
 
 ---
 
+## 🔬 Pipeline
+
+```mermaid
+flowchart LR
+    MD["generate_mock_data.py<br/>30 stops on the Montreal grid"] --> S["vrp_solver.py<br/>Google OR-Tools CP-SAT"]
+    C["Constraints<br/>district contiguity · VIP priority<br/>open VRP · cross-day carryover"] --> S
+    S --> B["Baseline route<br/>218 km"]
+    S --> O["Optimized route<br/>175 km"]
+    B --> M["generate_folium_map.py<br/>interactive Leaflet map"]
+    O --> M
+    O --> R["3-page PDF report<br/>print-ready"]
+```
+
 ## 🚀 Key Features
 
 *   **Open VRP Modeling**: Customized distance evaluation matrices that set the return-to-depot commute arc weight to `0`. This mathematically stops the home depot from pulling late-day deliveries into random backtracking directions.
