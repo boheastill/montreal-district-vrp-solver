@@ -119,4 +119,4 @@ By keeping the count of cross-district transitions $\le 1$ per day, we lock the 
 
 ---
 
-*Built by [Bohea Still](https://boheastill.com/?r=gh-vrp) — independent developer taking on automation, AI-pipeline and hardware↔software integration projects. [Case studies →](https://boheastill.com/?r=gh-vrp)*
+**Solving a messy real-world routing, dispatch, or scheduling problem?** I build custom OR-Tools / CP-SAT solvers with operational constraints (territory contiguity, time windows, shift rules) and interactive validation maps. **[3-day Feasibility Sprint ($750)](https://boheastill.com/sprint/?r=gh-vrp)** · **[hi@boheastill.com](mailto:hi@boheastill.com)** · **[boheastill.com](https://boheastill.com/?r=gh-vrp)**
